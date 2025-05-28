@@ -1,0 +1,68 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Advatek\\advProjects\\SpringBrookFarms\\SpringbrookWeb\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|c:\\advatek\\advprojects\\springbrookfarms\\springbrookweb\\webfrontend\\reports\\productionreport.rdlc||{46F6D2A1-5E86-4080-A799-01F3D0E23796}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\reports\\productionreport.rdlc||{46F6D2A1-5E86-4080-A799-01F3D0E23796}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\SpringBrookFarms\\SpringbrookWeb\\webfrontend\\views\\setup\\editproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\setup\\editproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|C:\\Advatek\\advProjects\\SpringBrookFarms\\SpringbrookWeb\\webfrontend\\views\\setup\\editcustomer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{11651D81-77DC-47FA-8B5D-96D0367F947A}|WebFrontEnd\\WebFrontEnd.csproj|solutionrelative:webfrontend\\views\\setup\\editcustomer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductionReport.rdlc [Design]",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\SpringBrookFarms\\SpringbrookWeb\\WebFrontEnd\\Reports\\ProductionReport.rdlc",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Reports\\ProductionReport.rdlc",
+              "ToolTip": "C:\\Advatek\\advProjects\\SpringBrookFarms\\SpringbrookWeb\\WebFrontEnd\\Reports\\ProductionReport.rdlc [Design]",
+              "RelativeToolTip": "WebFrontEnd\\Reports\\ProductionReport.rdlc [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001755|",
+              "WhenOpened": "2025-05-08T17:30:51.583Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EditProduct.cshtml",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\SpringBrookFarms\\SpringbrookWeb\\WebFrontEnd\\Views\\Setup\\EditProduct.cshtml",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Setup\\EditProduct.cshtml",
+              "ToolTip": "C:\\Advatek\\advProjects\\SpringBrookFarms\\SpringbrookWeb\\WebFrontEnd\\Views\\Setup\\EditProduct.cshtml",
+              "RelativeToolTip": "WebFrontEnd\\Views\\Setup\\EditProduct.cshtml",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-23T17:26:31.963Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EditCustomer.cshtml",
+              "DocumentMoniker": "C:\\Advatek\\advProjects\\SpringBrookFarms\\SpringbrookWeb\\WebFrontEnd\\Views\\Setup\\EditCustomer.cshtml",
+              "RelativeDocumentMoniker": "WebFrontEnd\\Views\\Setup\\EditCustomer.cshtml",
+              "ToolTip": "C:\\Advatek\\advProjects\\SpringBrookFarms\\SpringbrookWeb\\WebFrontEnd\\Views\\Setup\\EditCustomer.cshtml",
+              "RelativeToolTip": "WebFrontEnd\\Views\\Setup\\EditCustomer.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2024-09-23T17:26:22.935Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

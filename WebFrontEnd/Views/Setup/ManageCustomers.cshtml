@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Model.Customer>
+
+@{
+    ViewBag.Title = "Manage Customers";
+}
+<div class="card border-dark">
+    <div class="card-body text-center">
+        @Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+        <br />
+        <h2>Manage Customers</h2>
+        <br />
+        <p class="text-center">
+            @Html.ActionLink("Create New Customer", "AddCustomer", null, new { @class = "btn btn-dark" })
+        </p>
+        <div class="card border-dark">
+            <div class="card-body text-center">
+                <table class="table table-light table-striped">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CustID)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CustName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CustPhone)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CustEmail)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CustAddress)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CustNote)
+                        </th>
+                        <th></th>
+                    </tr>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustID)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustPhone)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustEmail)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustAddress)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustNote)
+                            </td>
+                            <td>
+                                @Html.ActionLink("Edit", "EditCustomer", new { custID = item.CustID }, new { @class = "btn btn-warning" })
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

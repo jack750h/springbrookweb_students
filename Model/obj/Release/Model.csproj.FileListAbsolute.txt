@@ -1,0 +1,6 @@
+C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Model\bin\Release\Model.dll
+C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Model\bin\Release\Model.pdb
+C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Model\obj\Release\Model.csproj.AssemblyReference.cache
+C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Model\obj\Release\Model.csproj.CoreCompileInputs.cache
+C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Model\obj\Release\Model.dll
+C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Model\obj\Release\Model.pdb

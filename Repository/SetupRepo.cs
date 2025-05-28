@@ -1,0 +1,231 @@
+﻿using DAL;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Types;
+
+namespace Repository
+{
+    public class SetupRepo
+    {
+        private readonly DataAccess db;
+
+        public SetupRepo()
+        {
+            db = new DataAccess();
+        }
+
+        #region Customer
+        public List<Customer> GetCustomers()
+        {
+            List<Customer> info = new List<Customer>();
+
+            DataTable dt = db.GetData("spGetCustomers");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateCustomerObj(row));
+            }
+
+            return info;
+        }
+
+        public Customer GetCustomer(int custID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@CustID", SqlDbType.Int, 0, custID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetCustomer", parms);
+
+            return PopulateCustomerObj(dt.Rows[0]);
+        }
+
+        public bool EditCustomer(Customer info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@CustID", SqlDbType.Int, 0, info.CustID, ParameterDirection.Input),
+                new ParmStruct("@CustName", SqlDbType.VarChar, 255, info.CustName, ParameterDirection.Input),
+                new ParmStruct("@CustPhone", SqlDbType.VarChar, 255, info.CustPhone, ParameterDirection.Input),
+                new ParmStruct("@CustEmail", SqlDbType.VarChar, 255, info.CustEmail, ParameterDirection.Input),
+                new ParmStruct("@CustAddress", SqlDbType.VarChar, 255, info.CustAddress, ParameterDirection.Input),
+                new ParmStruct("@CustNote", SqlDbType.VarChar, 255, info.CustNote, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditCustomer", parms) > 0;
+        }
+
+        public bool AddCustomer(Customer info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@CustName", SqlDbType.VarChar, 255, info.CustName, ParameterDirection.Input),
+                new ParmStruct("@CustPhone", SqlDbType.VarChar, 255, info.CustPhone, ParameterDirection.Input),
+                new ParmStruct("@CustEmail", SqlDbType.VarChar, 255, info.CustEmail, ParameterDirection.Input),
+                new ParmStruct("@CustAddress", SqlDbType.VarChar, 255, info.CustAddress, ParameterDirection.Input),
+                new ParmStruct("@CustNote", SqlDbType.VarChar, 255, info.CustNote, ParameterDirection.Input)
+            };
+
+            return db.SendData("spAddCustomer", parms) > 0;
+        }
+
+        private static Customer PopulateCustomerObj(DataRow row)
+        {
+            return new Customer
+            {
+                CustID = Convert.ToInt32(row["CustID"]),
+                CustName = row["CustName"].ToString(),
+                CustPhone = row["CustPhone"].ToString(),
+                CustEmail = row["CustEmail"].ToString(),
+                CustAddress = row["CustAddress"].ToString(),
+                CustNote = row["CustNote"].ToString()
+            };
+        }
+        #endregion
+
+        #region Product
+        public List<ProductAPI> GetProductsForAPI()
+        {
+            List<ProductAPI> info = new List<ProductAPI>();
+
+            DataTable dt = db.GetData("spGetProductsForAPI");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(
+                        new ProductAPI
+                        {
+                            ProductID = Convert.ToInt32(row["ProductID"]),
+                            ProductName = row["ProductName"].ToString(),
+                            QuantityInInventory = Convert.ToInt32(row["QuantityInInventory"])
+                        }
+                    );
+            }
+
+            return info;
+        }
+
+        public List<Product> GetProducts()
+        {
+            List<Product> info = new List<Product>();
+
+            DataTable dt = db.GetData("spGetProducts");
+
+            foreach(DataRow row in dt.Rows)
+            {
+                info.Add(PopulateProductObj(row));
+            }
+
+            return info;
+        }
+
+        public Product GetProduct(int prodID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@ProdID", SqlDbType.Int, 0, prodID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetProduct", parms);
+
+            return PopulateProductObj(dt.Rows[0]);
+        }
+
+        public string GetSKU(int prodID)
+        {
+            string strSKU = "";
+            DataTable dt = db.GetData("SELECT SKU FROM Products WHERE ProdID = " + @prodID.ToString(), null, CommandType.Text);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                strSKU =row["SKU"].ToString();
+
+            }
+            return strSKU;
+
+        }
+
+        public bool EditProduct(Product info, int userID, string username)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@ProdID", SqlDbType.Int, 0, info.ProdID, ParameterDirection.Input),
+                new ParmStruct("@EnglishName", SqlDbType.VarChar, 255, info.EnglishName, ParameterDirection.Input),
+                new ParmStruct("@FrenchName", SqlDbType.VarChar, 255, info.FrenchName, ParameterDirection.Input),
+                new ParmStruct("@Code", SqlDbType.VarChar, 20, info.Code, ParameterDirection.Input),
+                new ParmStruct("@SoldIndividually", SqlDbType.Bit, 0, info.SoldIndividually, ParameterDirection.Input),
+                new ParmStruct("@UnitPrice", SqlDbType.Money, 0, info.UnitPrice, ParameterDirection.Input),
+                new ParmStruct("@HST", SqlDbType.Money, 0, info.HST, ParameterDirection.Input),
+                new ParmStruct("@PricePerKg", SqlDbType.Money, 0, info.PricePerKg, ParameterDirection.Input),
+                new ParmStruct("@PricePerLbs", SqlDbType.Money, 0, info.PricePerLbs, ParameterDirection.Input),
+                new ParmStruct("@UserID", SqlDbType.Int, 0, userID, ParameterDirection.Input),
+                new ParmStruct("@Username", SqlDbType.VarChar, 50, username, ParameterDirection.Input),
+                new ParmStruct("@BBD", SqlDbType.Int, 0, info.BestBeforeDateDays, ParameterDirection.Input),
+                new ParmStruct("@SKU", SqlDbType.VarChar, 20, info.SKU, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEditProduct", parms) > 0;
+        }
+
+        public bool AddProduct(Product info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@EnglishName", SqlDbType.VarChar, 0, info.EnglishName, ParameterDirection.Input),
+                new ParmStruct("@FrenchName", SqlDbType.VarChar, 0, info.FrenchName, ParameterDirection.Input),
+                new ParmStruct("@Code", SqlDbType.VarChar, 0, info.Code, ParameterDirection.Input),
+                new ParmStruct("@SoldIndividually", SqlDbType.Bit, 0, info.SoldIndividually, ParameterDirection.Input),
+                new ParmStruct("@UnitPrice", SqlDbType.Money, 0, info.UnitPrice, ParameterDirection.Input),
+                new ParmStruct("@HST", SqlDbType.Money, 0, info.HST, ParameterDirection.Input),
+                new ParmStruct("@PricePerKg", SqlDbType.Money, 0, info.PricePerKg, ParameterDirection.Input),
+                new ParmStruct("@PricePerLbs", SqlDbType.Money, 0, info.PricePerLbs, ParameterDirection.Input),
+                new ParmStruct("@BBD", SqlDbType.Int, 0, info.BestBeforeDateDays, ParameterDirection.Input)
+            };
+
+            return db.SendData("spAddProduct", parms) > 0;
+        }
+
+        public bool EnableDisableProduct(int prodID, bool value)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@ProdID", SqlDbType.Int, 0, prodID, ParameterDirection.Input),
+                new ParmStruct("@Value", SqlDbType.Bit, 0, value, ParameterDirection.Input)
+            };
+
+            return db.SendData("spEnableDisableProduct", parms) > 0;
+        }
+
+        public void LoadProductsToSclaes()
+        {
+            db.SendData("spLoadAllProducts");
+        }
+
+        private static Product PopulateProductObj(DataRow row)
+        {
+            return new Product
+            {
+                ProdID = Convert.ToInt32(row["ProdID"]),
+                EnglishName = row["EnglishName"].ToString(),
+                FrenchName = row["FrenchName"].ToString(),
+                Code = row["Code"].ToString(),
+                SoldIndividually = Convert.ToBoolean(row["SoldIndividually"]),
+                UnitPrice = Convert.ToDecimal(row["UnitPrice"]),
+                HST = Convert.ToDecimal(row["HST"]),
+                PricePerKg = Convert.ToDecimal(row["PricePerKg"]),
+                PricePerLbs = Convert.ToDecimal(row["PricePerLbs"]),
+                Enabled = Convert.ToBoolean(row["Enabled"]),
+                BestBeforeDateDays = Convert.ToInt32(row["BestBeforeDateDays"]),
+                SKU = row["SKU"].ToString(),
+            };
+        }
+
+        #endregion
+    }
+}

@@ -1,0 +1,120 @@
+﻿@model IEnumerable<Model.Product>
+
+@{
+    ViewBag.Title = "Manage Products";
+}
+<div class="card border-dark">
+    <div class="card-body text-center">
+        @Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+        <br />
+        @Html.ActionLink("Reload Products to Scales (Can take up to 5 minutes)", "LoadProductsToScales", "Setup", null, new { @class = "btn btn-primary", @style = "display:block;", onclick = "return confirm('Are you sure you want to load ALL products to ALL scales?');" })
+        <h2>Manage Products</h2>
+        <br />
+        <p class="text-center">
+            @Html.ActionLink("Create New Product", "AddProduct", null, new { @class = "btn btn-dark" })
+        </p>
+        <p class="text-center">
+
+            @Html.ActionLink("Apply Filter", "FilterProduct", null, new { @class = "btn btn-dark" })
+        </p>
+        <div class="card border-dark">
+            <div class="card-body text-center">
+                <table class="table table-striped table-light">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ProdID)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.EnglishName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FrenchName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Code)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.SoldIndividually)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.UnitPrice)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.HST)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.PricePerKg)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.PricePerLbs)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.BestBeforeDateDays)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Enabled)
+                        </th>
+
+                        <th></th>
+                    </tr>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProdID)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.EnglishName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FrenchName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Code)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SoldIndividually)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.UnitPrice)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.HST)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PricePerKg)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.PricePerLbs)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.BestBeforeDateDays)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Enabled)
+                            </td>
+                            <td>
+                                @if (item.Enabled)
+                                {
+
+                                    @Html.ActionLink("Disable", "EnableDisableProduct", new { prodID = item.ProdID, value = false }, new { @class = "btn btn-danger" })
+                                    @Html.ActionLink("Edit", "EditProduct", new { prodID = item.ProdID }, new { @class = "btn btn-warning" })
+                                }
+                                else
+                                {
+                                    @Html.ActionLink("Enable", "EnableDisableProduct", new { prodID = item.ProdID, value = true }, new { @class = "btn btn-success" })
+                                    @Html.ActionLink("Edit", "EditProduct", new { prodID = item.ProdID }, new { @class = "btn btn-warning" })
+                                }
+                                @if (item.SoldIndividually)
+                                {
+                                    @Html.ActionLink("Get Barcode", "GetProductBarcode", new { prodID = item.ProdID, prodName = item.EnglishName }, new { @class = "btn btn-dark" })
+                                }
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

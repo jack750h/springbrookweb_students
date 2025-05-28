@@ -1,0 +1,71 @@
+﻿@model Model.Customer
+
+@{
+    ViewBag.Title = "Edit Customer";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ManageCustomers", "Setup", null, new { @class = "btn btn-secondary", @style = "display:block;" })
+        <br />
+        <h2>Edit Customer</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(Model => Model.CustID)
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustID, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.CustID, new { htmlAttributes = new { @class = "form-control border-dark disabled", @disabled = "disabled" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustName, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.CustName, new { htmlAttributes = new { @class = "form-control border-dark" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustPhone, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.CustPhone, new { htmlAttributes = new { @class = "form-control border-dark" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustEmail, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.CustEmail, new { htmlAttributes = new { @class = "form-control border-dark" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustAddress, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.CustAddress, new { htmlAttributes = new { @class = "form-control border-dark" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CustNote, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.CustNote, new { htmlAttributes = new { @class = "form-control border-dark" } })
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col">
+                        <input type="submit" value="Save" class="btn btn-success" style="display:block; width:100%;" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
