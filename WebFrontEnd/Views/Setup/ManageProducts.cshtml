@@ -20,10 +20,10 @@
                     <a href="@Url.Action("LoadProductsToScales", "Setup")"
                        class="btn btn-sitecolor"
                        style="display:inline-flex; align-items:center;">
-                        <i class="fas fa-rotate-right me-2"></i> Reload Products to Scales
+                        <i class="fas fa-refresh me-2"></i> Reload Products to Scales
                     </a>
-                    <span class="button-tip d-block" style="font-size: 0.875rem; position: absolute; top: 100%; left: 0;">
-                        * It can take up to 5 minutes.
+                    <span class="small mt-1 d-block" style="font-size: 0.875rem; position: absolute; top: 100%; left: 0;">
+                        <i class="fas fa-info-circle me-1"></i> It can take up to 5 minutes.
                     </span>
                 </div>
             </div>
@@ -69,9 +69,13 @@
 
                         <div class="row" style="margin: 0 auto;">
                             <div class="d-flex justify-content-center">
-                                <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">Search</button>
+                                <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">
+                                <i class="fas fa-search me-2"></i>Search
+                                </button>
                                 @*<input id="clearFiltersBtn" type="button" class="btn btn-secondary" value="Clear Filters" style="width: 12em; margin: 8px;" />*@
-                                <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">Clear Filters</button>
+                                <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">
+                                    <i class="fas fa-broom me-2"></i>Clear Filters
+                                </button>
                             </div>
                         </div>
                     </form>
@@ -280,9 +284,13 @@
                 <nav aria-label="Product pagination" style="margin-top: 30px;">
                     <ul class="pagination justify-content-center">
                         <li class="page-item @(page == 1 ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page - 1, pageSize = pageSize })" aria-label="Previous">
-                                <span aria-hidden="true">&laquo;</span>
+                            <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = 1, pageSize = pageSize })" aria-label="First">
+                                <span class="fas fa-angle-double-left"></span>
                             </a>
+                        </li>
+                        <li class="page-item @(page == 1 ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page - 1, pageSize = pageSize })" aria-label="Previous">
+                                <span class="fas fa-angle-left"></span>                            </a>
                         </li>
                         @if (startPage > 1)
                         {
@@ -312,7 +320,12 @@
                         }
                         <li class="page-item @(page == totalPages ? "disabled" : "")">
                             <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page + 1, pageSize = pageSize })" aria-label="Next">
-                                <span aria-hidden="true">&raquo;</span>
+                                <span class="fas fa-angle-right"></span>
+                            </a>
+                        </li>
+                        <li class="page-item @(page == totalPages ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = totalPages, pageSize = pageSize })" aria-label="Last">
+                                <span class="fas fa-angle-double-right"></span>
                             </a>
                         </li>
                     </ul>

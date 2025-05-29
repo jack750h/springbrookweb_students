@@ -63,7 +63,7 @@ namespace Repository
             if (affected < 0)
             {
                 info.AddError(new ValidationError(
-                    "There was a problem creating the customer, " +
+                    "There was a problem updating the customer, " +
                     "please screenshot this entire page and submit a ticket at: " +
                     "https://advateksupport.azurewebsites.net/Home.",
                     ErrorType.System));
@@ -173,7 +173,7 @@ namespace Repository
 
         }
 
-        public bool EditProduct(Product info, int userID, string username)
+        public Product EditProduct(Product info, int userID, string username)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -192,7 +192,18 @@ namespace Repository
                 new ParmStruct("@SKU", SqlDbType.VarChar, 20, info.SKU, ParameterDirection.Input)
             };
 
-            return db.SendData("spEditProduct", parms) > 0;
+            int affected = db.SendData("spEditProduct", parms);
+
+            if (affected < 0)
+            {
+                info.AddError(new ValidationError(
+                    "There was a problem updating the product, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home.",
+                    ErrorType.System));
+            }
+
+            return info;
         }
 
         public Product AddProduct(Product info)
