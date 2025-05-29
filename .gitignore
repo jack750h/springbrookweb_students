@@ -13,9 +13,6 @@
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
-# NuGet Packages
-[Pp]ackages/*
-
 # Mono auto generated files
 mono_crash.*
 
@@ -375,9 +372,6 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
-
-# NuGet package
-**/[Pp]ackages/*
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
