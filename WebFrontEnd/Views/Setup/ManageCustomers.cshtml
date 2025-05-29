@@ -13,22 +13,14 @@
                 <i class="fas fa-arrow-left me-2"></i> Go Back
             </a>
         </div>
+
         <h1 class="mt-2 text-center">Manage Customers</h1>
 
-        @if (TempData["Error"] == null)
-        {
-            if (Model == null || !Model.Any())
-            {
-                <div class="alert alert-info mt-4">
-                    No customers found.
-                </div>
-            }
-            else
-            {
-                <div>
-                    <div class="card-body text-center">
-                        <table class="table table-light table-striped">
-                            <tr>
+            <div>
+                <div class="card-body text-center">
+                    <table class="table table-light table-striped">
+                        <thead class="bg-black text-white">
+                            <tr class="align-middle">
                                 <th>
                                     @Html.DisplayNameFor(model => model.CustID)
                                 </th>
@@ -53,50 +45,65 @@
                                     </a>
                                 </th>
                             </tr>
+                        </thead>
 
-                            @foreach (var item in Model)
+                        @if (TempData["Error"] == null)
+                        {
+                            if (Model.Any())
                             {
-                                <tr>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.CustID)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.CustName)
-                                    </td>
-                                    <td>
-                                        @(item.CustPhone.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.CustPhone))
-                                    </td>
-                                    <td>
-                                        @if (item.CustEmail.IsEmpty())
-                                        {
-                                            <p>-</p>
-                                        }
-                                        else
-                                        {
-                                            <a href="mailto:@item.CustEmail" class="sitecolor">@item.CustEmail</a>
-                                        }
-                                    </td>
-                                    <td>
-                                        @(item.CustAddress.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.CustAddress))
-                                    </td>
-                                    <td>
-                                        @(item.CustNote.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.CustNote))
-                                    </td>
-                                    <td>
-                                        <a href="@Url.Action("EditCustomer", new { custID = item.CustID })"
-                                           class="btn btn-sm btn-warning"
-                                           title="Edit"
-                                           data-toggle="tooltip">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                    </td>
-                                </tr>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.CustID)
+                                            </td>
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.CustName)
+                                            </td>
+                                            <td>
+                                                @(item.CustPhone.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.CustPhone))
+                                            </td>
+                                            <td>
+                                                @if (item.CustEmail.IsEmpty())
+                                                {
+                                                    <p>-</p>
+                                                }
+                                                else
+                                                {
+                                                    <a href="mailto:@item.CustEmail" class="sitecolor">@item.CustEmail</a>
+                                                }
+                                            </td>
+                                            <td>
+                                                @(item.CustAddress.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.CustAddress))
+                                            </td>
+                                            <td>
+                                                @(item.CustNote.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.CustNote))
+                                            </td>
+                                            <td>
+                                                <a href="@Url.Action("EditCustomer", new { custID = item.CustID })"
+                                                   class="btn btn-sm btn-warning"
+                                                   title="Edit"
+                                                   data-toggle="tooltip">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
                             }
-                        </table>
-                    </div>
+                        }
+                    </table>
+
+                    @if (TempData["Error"] == null && (Model == null || !Model.Any()))
+                    {
+                        <div class="alert alert-primary" style="margin-top: 20px;">
+                            <p style="margin: 0 auto; text-align: center;">
+                            No customers found in the database.</p>
+                        </div>
+                    }
                 </div>
-            }
-        }
+            </div>
     </div>
 </div>
 <script>

@@ -83,6 +83,11 @@ footer p {
     box-shadow: 3px 3px 10px #1b213c;
 }
 
+.custom-checkbox-lg {
+    transform: scale(1.5);
+    margin-right: 8px;
+}
+
 .pagination .page-link {
     color: black !important;
     background-color: #fff !important;

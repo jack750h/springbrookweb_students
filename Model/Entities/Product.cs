@@ -56,6 +56,7 @@ namespace Model
         public bool Enabled { get; set; }
 
         [Display(Name = "Best Before Date (Days)")]
+        [Range(1, int.MaxValue, ErrorMessage = "Best Before Date (Days) must be greater than zero.")]
         public int BestBeforeDateDays { get; set; }
 
         [Display(Name = "SKU?")]
