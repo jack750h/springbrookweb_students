@@ -5,10 +5,13 @@
 }
 <div class="card border-dark">
     <div class="card-body">
-        @Html.ActionLink("Back", "ManageAccounts", null, new { @class = "btn btn-secondary", @style = "display:block;" })
-        <br />
-        <h2>Create Account</h2>
-        <br />
+        <div>
+            <a href="@Url.Action("ManageAccounts", "Login")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                <i class="fas fa-arrow-left me-2"></i> Go Back
+            </a>
+        </div>
+        <h2 class="text-center my-2">Create Account</h2>
+
         @using (Html.BeginForm())
         {
             @Html.AntiForgeryToken()
@@ -68,9 +71,9 @@
                 </div>
                 <br />
                 <div class="form-group">
-                    <div class="col">
-                        <input type="submit" value="Create" class="btn btn-success" style="display:block; width:100%;" />
-                    </div>
+                    <button type="submit" class="btn btn-success" style="display:block; width:100%;">
+                        <i class="fas fa-plus me-2"></i> Create
+                    </button>
                 </div>
             </div>
         }

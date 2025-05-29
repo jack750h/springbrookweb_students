@@ -31,7 +31,7 @@ namespace Model
         [Display(Name = "Confirm Password")]
         public string ConfirmPassword { get; set; }
 
-        [Display(Name = "Access ID")]
+        [Display(Name = "Access Level")]
         public int AccessID { get; set; }
 
         [Display(Name = "Access Level")]

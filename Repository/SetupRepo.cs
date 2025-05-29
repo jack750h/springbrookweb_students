@@ -46,7 +46,7 @@ namespace Repository
             return PopulateCustomerObj(dt.Rows[0]);
         }
 
-        public bool EditCustomer(Customer info)
+        public Customer EditCustomer(Customer info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -58,10 +58,21 @@ namespace Repository
                 new ParmStruct("@CustNote", SqlDbType.VarChar, 255, info.CustNote, ParameterDirection.Input)
             };
 
-            return db.SendData("spEditCustomer", parms) > 0;
+            int affected = db.SendData("spEditCustomer", parms);
+
+            if (affected < 0)
+            {
+                info.AddError(new ValidationError(
+                    "There was a problem creating the customer, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home.",
+                    ErrorType.System));
+            }
+
+            return info;
         }
 
-        public bool AddCustomer(Customer info)
+        public Customer AddCustomer(Customer info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -72,7 +83,18 @@ namespace Repository
                 new ParmStruct("@CustNote", SqlDbType.VarChar, 255, info.CustNote, ParameterDirection.Input)
             };
 
-            return db.SendData("spAddCustomer", parms) > 0;
+            int affected = db.SendData("spAddCustomer", parms);
+
+            if (affected < 0)
+            {
+                info.AddError(new ValidationError(
+                    "There was a problem creating the customer, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home.",
+                    ErrorType.System));
+            }
+
+            return info;
         }
 
         private static Customer PopulateCustomerObj(DataRow row)
@@ -117,7 +139,7 @@ namespace Repository
 
             DataTable dt = db.GetData("spGetProducts");
 
-            foreach(DataRow row in dt.Rows)
+            foreach (DataRow row in dt.Rows)
             {
                 info.Add(PopulateProductObj(row));
             }
@@ -144,7 +166,7 @@ namespace Repository
 
             foreach (DataRow row in dt.Rows)
             {
-                strSKU =row["SKU"].ToString();
+                strSKU = row["SKU"].ToString();
 
             }
             return strSKU;
@@ -173,7 +195,7 @@ namespace Repository
             return db.SendData("spEditProduct", parms) > 0;
         }
 
-        public bool AddProduct(Product info)
+        public Product AddProduct(Product info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -188,7 +210,18 @@ namespace Repository
                 new ParmStruct("@BBD", SqlDbType.Int, 0, info.BestBeforeDateDays, ParameterDirection.Input)
             };
 
-            return db.SendData("spAddProduct", parms) > 0;
+            int affected = db.SendData("spAddProduct", parms);
+
+            if (affected < 0)
+            {
+                info.AddError(new ValidationError(
+                    "There was a problem creating the product, " +
+                    "please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home.",
+                    ErrorType.System));
+            }
+
+            return info;
         }
 
         public bool EnableDisableProduct(int prodID, bool value)

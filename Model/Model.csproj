@@ -43,12 +43,21 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Entities\AccessLevel.cs" />
+    <Compile Include="Entities\BaseEntity.cs" />
     <Compile Include="Entities\Customer.cs" />
     <Compile Include="Entities\Inventory.cs" />
     <Compile Include="Entities\Login.cs" />
+    <Compile Include="ModelHelpers.cs" />
     <Compile Include="Entities\Product.cs" />
     <Compile Include="Entities\Production.cs" />
+    <Compile Include="ValidationError.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Types\Types.csproj">
+      <Project>{223b4e79-74f7-4103-bf33-eec6fe22b2da}</Project>
+      <Name>Types</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

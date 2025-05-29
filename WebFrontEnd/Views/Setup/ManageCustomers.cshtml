@@ -3,68 +3,104 @@
 @{
     ViewBag.Title = "Manage Customers";
 }
-<div class="card border-dark">
-    <div class="card-body text-center">
-        @Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-secondary", @style = "display:block;" })
-        <br />
-        <h2>Manage Customers</h2>
-        <br />
-        <p class="text-center">
-            @Html.ActionLink("Create New Customer", "AddCustomer", null, new { @class = "btn btn-dark" })
-        </p>
-        <div class="card border-dark">
-            <div class="card-body text-center">
-                <table class="table table-light table-striped">
-                    <tr>
-                        <th>
-                            @Html.DisplayNameFor(model => model.CustID)
-                        </th>
-                        <th>
-                            @Html.DisplayNameFor(model => model.CustName)
-                        </th>
-                        <th>
-                            @Html.DisplayNameFor(model => model.CustPhone)
-                        </th>
-                        <th>
-                            @Html.DisplayNameFor(model => model.CustEmail)
-                        </th>
-                        <th>
-                            @Html.DisplayNameFor(model => model.CustAddress)
-                        </th>
-                        <th>
-                            @Html.DisplayNameFor(model => model.CustNote)
-                        </th>
-                        <th></th>
-                    </tr>
 
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.CustID)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.CustName)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.CustPhone)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.CustEmail)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.CustAddress)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.CustNote)
-                            </td>
-                            <td>
-                                @Html.ActionLink("Edit", "EditCustomer", new { custID = item.CustID }, new { @class = "btn btn-warning" })
-                            </td>
-                        </tr>
-                    }
-                </table>
-            </div>
+@Html.Partial("_StatusMessage")
+
+<div class="card">
+    <div class="card-body">
+        <div>
+            <a href="@Url.Action("Index", "Setup")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                <i class="fas fa-arrow-left me-2"></i> Go Back
+            </a>
         </div>
+        <h1 class="mt-2 text-center">Manage Customers</h1>
+
+        @if (TempData["Error"] == null)
+        {
+            if (Model == null || !Model.Any())
+            {
+                <div class="alert alert-info mt-4">
+                    No customers found.
+                </div>
+            }
+            else
+            {
+                <div>
+                    <div class="card-body text-center">
+                        <table class="table table-light table-striped">
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CustID)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CustName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CustPhone)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CustEmail)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CustAddress)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.CustNote)
+                                </th>
+                                <th>
+                                    <a href="@Url.Action("AddCustomer", "Setup")" class="btn btn-success" style="display:inline-flex; align-items:center;">
+                                        <i class="fas fa-plus me-2"></i> <b>New</b>
+                                    </a>
+                                </th>
+                            </tr>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.CustID)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.CustName)
+                                    </td>
+                                    <td>
+                                        @(item.CustPhone.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.CustPhone))
+                                    </td>
+                                    <td>
+                                        @if (item.CustEmail.IsEmpty())
+                                        {
+                                            <p>-</p>
+                                        }
+                                        else
+                                        {
+                                            <a href="mailto:@item.CustEmail" class="sitecolor">@item.CustEmail</a>
+                                        }
+                                    </td>
+                                    <td>
+                                        @(item.CustAddress.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.CustAddress))
+                                    </td>
+                                    <td>
+                                        @(item.CustNote.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.CustNote))
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("EditCustomer", new { custID = item.CustID })"
+                                           class="btn btn-sm btn-warning"
+                                           title="Edit"
+                                           data-toggle="tooltip">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                </div>
+            }
+        }
     </div>
 </div>
+<script>
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip()
+    });
+</script>

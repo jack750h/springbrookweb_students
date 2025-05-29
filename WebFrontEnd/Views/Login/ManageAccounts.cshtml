@@ -4,19 +4,21 @@
     ViewBag.Title = "Manage Accounts";
 }
 <div class="card border-dark">
-    <div class="card-body text-center">
-        @Html.ActionLink("Back", "Index", "Setup", null, new { @class = "btn btn-secondary", @style = "display:block;" })
-        <br />
-        <h2>Manage Accounts</h2>
-        <br />
-        <p>
-            <a href="@Url.Action("CreateAccount", "Login")" class="btn btn-dark border-dark">
-                <i class="fa-solid fa-plus"></i>
-                <span>
-                    Create New Account
-                </span>
+    <div class="card-body">
+        <div>
+            <a href="@Url.Action("Index", "Setup")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                <i class="fas fa-arrow-left me-2"></i> Go Back
             </a>
-        </p>
+        </div>
+
+        <h1 class="text-center my-2">Manage Accounts</h1>
+
+        <div class="my-3">
+            <a href="@Url.Action("CreateAccount", "Login")" class="btn btn-dark" style="display:inline-flex; align-items:center;">
+                <i class="fas fa-plus me-2"></i> Create New Account
+            </a>
+        </div>
+
         <div class="card border-dark">
             <div class="card-body text-center">
                 <table class="table table-light table-striped">
@@ -52,7 +54,12 @@
                                 @Html.DisplayFor(modelItem => item.AccessName)
                             </td>
                             <td>
-                                @Html.ActionLink("Edit", "EditAccount", new { userId = item.UserID }, new { @class = "btn btn-warning" })
+                                <a href="@Url.Action("EditAccount", new { userId = item.UserID })"
+                                   class="btn btn-sm btn-warning"
+                                   title="Edit"
+                                   data-toggle="tooltip">
+                                    <i class="fas fa-edit"></i>
+                                </a>
                             </td>
                         </tr>
                     }

@@ -12,7 +12,7 @@ namespace WebFrontEnd.Controllers
         {
             if (Session["Username"] == null)
             {
-                return RedirectToAction("NoPermission", "Login");
+                return RedirectToAction("Index", "Login");
             }
             else
             {

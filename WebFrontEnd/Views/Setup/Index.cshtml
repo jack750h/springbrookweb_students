@@ -3,35 +3,41 @@
     ViewBag.Title = "Setup";
 }
 
-<div class="card border-dark">
-    <div class="card-body text-center">
-        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-secondary", @style = "display:block;" })
-        <br />
+<div class="card ">
+    <div class="card-body">
+        <div style="margin-bottom: 20px;">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                <i class="fas fa-arrow-left me-2"></i> Go Back
+            </a>
+        </div>
         <div class="card-group">
-            <div class="card border-dark text-center">
+            <div class="card  text-center">
                 <div class="card-body">
-                    <i class="fas fa-people-group fa-3x"></i>
-                    @Html.ActionLink("Go", "ManageCustomers", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
-                    <h5 class="card-title">Manage Customers</h5>
-                    <p class="card-text">View, add, and edit Customers.</p>
-                </div>
-            </div>
-            <div class="card border-dark text-center">
-                <div class="card-body">
-                    <i class="fas fa-meat fa-3x"></i>
+                    <i class="fa-solid fa-box fa-3x sitecolor"></i>
                     @Html.ActionLink("Go", "ManageProducts", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
-                    <h5 class="card-title">Manage Products</h5>
+                    <h5 class="card-title" style="margin-top: 12px;">Manage Products</h5>
                     <p class="card-text">View, add, edit, enable and disable Products.</p>
                 </div>
             </div>
         </div>
         <br />
         <div class="card-group">
-            <div class="card border-dark text-center">
+            <div class="card  text-center">
                 <div class="card-body">
-                    <i class="fas fa-users-gear fa-3x"></i>
+                    <i class="fas fa-people-group fa-3x sitecolor"></i>
+                    @Html.ActionLink("Go", "ManageCustomers", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title" style="margin-top: 12px;">Manage Customers</h5>
+                    <p class="card-text">View, add, and edit Customers.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card  text-center">
+                <div class="card-body">
+                    <i class="fas fa-users-gear fa-3x sitecolor"></i>
                     @Html.ActionLink("Go", "ManageAccounts", "Login", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
-                    <h5 class="card-title">Manage Accounts</h5>
+                    <h5 class="card-title" style="margin-top: 12px;">Manage Accounts</h5>
                     <p class="card-text">View and edit Accounts.</p>
                 </div>
             </div>
