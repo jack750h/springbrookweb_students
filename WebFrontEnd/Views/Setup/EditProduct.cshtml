@@ -28,98 +28,138 @@
         @using (Html.BeginForm())
         {
             @Html.AntiForgeryToken()
+            @Html.HiddenFor(Model => Model.ProdID)
+    <div class="form-horizontal">
+        <div class="row">
+            <div class="form-group col-md-6 my-2">
+                @Html.LabelFor(model => model.EnglishName, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.EnglishName, new { @class = "form-control border-dark" })
+                @Html.ValidationMessageFor(model => model.EnglishName, "", new { @class = "text-danger" })
+            </div>
 
-            <div class="form-horizontal">
-                @Html.HiddenFor(Model => Model.ProdID)
-                <div class="form-group">
-                    @Html.LabelFor(model => model.ProdID, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.ProdID, new { htmlAttributes = new { @class = "form-control border-dark disabled", @disabled = "disabled" } })
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.EnglishName, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.EnglishName, new { htmlAttributes = new { @class = "form-control border-dark", placeholder = "Product Name (English)" } })
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.FrenchName, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.FrenchName, new { htmlAttributes = new { @class = "form-control border-dark", placeholder = "Product Name (French)" } })
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Code, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.Code, new { htmlAttributes = new { @class = "form-control border-dark", placeholder = "Product Code" } })
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.SoldIndividually, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        <div class="checkbox">
-                            @Html.EditorFor(model => model.SoldIndividually, new { htmlAttributes = new { @class = "border-dark" } })
-                        </div>
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.UnitPrice, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.UnitPrice, new { htmlAttributes = new { @class = "form-control border-dark", placeholder = "Single Unit Sale Price" } })
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.HST, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.HST, new { htmlAttributes = new { @class = "form-control border-dark", placeholder = "Ex: 15.00 for 15%" } })
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.PricePerKg, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.PricePerKg, new { htmlAttributes = new { @class = "form-control border-dark", id = "outputPounds", placeholder = "Kilograms", oninput = "lbsConverter(this.value)", onchange = "lbsConverter(this.value)" } })
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.PricePerLbs, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.PricePerLbs, new { htmlAttributes = new { @class = "form-control border-dark", id = "outputGrams", placeholder = "Pounds", oninput = "kgConverter(this.value)", onchange = "kgConverter(this.value)" } })
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.BestBeforeDateDays, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.BestBeforeDateDays, new { htmlAttributes = new { @class = "form-control border-dark", placeholder = "Number of days after packaging" } })
-                    </div>
-                </div>
-                <br />
-                <div class="form-group">
-                    @Html.LabelFor(model => model.SKU, htmlAttributes: new { @class = "control-label col" })
-                    <div class="col">
-                        @Html.EditorFor(model => model.SKU, new { htmlAttributes = new { @class = "form-control border-dark", placeholder = "SKU" } })
-                    </div>
-                </div>
-                <br />
-                <div class="text-danger">
-                    @ViewBag.Msg
-                </div>
-                <br />
-                <div class="form-group">
-                    <button type="submit" class="btn btn-success" style="display:block; width:100%;">
-                        <i class="fas fa-save me-2"></i> Save
-                    </button>
+            <div class="form-group col-md-6 my-2">
+                @Html.LabelFor(model => model.FrenchName, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.FrenchName, new { @class = "form-control border-dark" })
+                @Html.ValidationMessageFor(model => model.FrenchName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-6 my-2">
+                @Html.LabelFor(model => model.Code, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.Code, new { @class = "form-control border-dark" })
+                @Html.ValidationMessageFor(model => model.Code, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6 my-2">
+                @Html.LabelFor(model => model.HST, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.HST, new { @class = "form-control border-dark", type = "number", step = "0.01" })
+                <span class="small mt-1 d-block">
+                    <i class="fas fa-info-circle me-1"></i> Ex: 15.00 for 15%.
+                </span>
+                @Html.ValidationMessageFor(model => model.HST, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-6 my-2">
+                @Html.LabelFor(model => model.UnitPrice, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.UnitPrice, new { @class = "form-control border-dark", type = "number", step = "0.01" })
+                @Html.ValidationMessageFor(model => model.UnitPrice, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6 my-2">
+                @Html.LabelFor(model => model.BestBeforeDateDays, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.BestBeforeDateDays, new { @class = "form-control border-dark", type = "number" })
+                @Html.ValidationMessageFor(model => model.BestBeforeDateDays, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-6 my-2">
+
+                @Html.LabelFor(model => model.PricePerKg, htmlAttributes: new { @class = "control-label col" })
+                @Html.TextBoxFor(model => model.PricePerKg, new
+           {
+               @class = "form-control border-dark",
+               id = "outputPounds",
+               placeholder = "Kilograms",
+               type = "number",
+               step = "0.0001",
+               oninput = "lbsConverter(this.value)",
+               onchange = "lbsConverter(this.value)"
+           })
+                <span class="small d-block mt-1">
+                    <i class="fas fa-info-circle me-1"></i> On Kilograms.
+                </span>
+                @Html.ValidationMessageFor(model => model.PricePerKg, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6 my-2">
+                @Html.LabelFor(model => model.PricePerLbs, htmlAttributes: new { @class = "control-label col" })
+                @Html.TextBoxFor(model => model.PricePerLbs, new
+           {
+               @class = "form-control border-dark",
+               id = "outputGrams",
+               placeholder = "Pounds",
+               type = "number",
+               step = "0.0001",
+               oninput = "kgConverter(this.value)",
+               onchange = "kgConverter(this.value)"
+           })
+                <span class="small d-block mt-1">
+                    @*text-muted*@
+                    <i class="fas fa-info-circle me-1"></i> On Pounds.
+                </span>
+                @Html.ValidationMessageFor(model => model.PricePerLbs, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-6 my-2">
+                @Html.LabelFor(model => model.SKU, htmlAttributes: new { @class = "control-label" })
+                @Html.TextBoxFor(model => model.SKU, new { @class = "form-control border-dark" })
+                @Html.ValidationMessageFor(model => model.SKU, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group col-md-6 d-flex pt-4 align-items-center">
+                <div class="form-check d-flex align-items-center ms-1">
+                    @Html.CheckBoxFor(model => model.SoldIndividually, new
+                    {
+                        @class = "form-check-input custom-checkbox-lg border-dark",
+                        @id = "soldIndividually"
+                    })
+                    @Html.LabelFor(model => model.SoldIndividually, htmlAttributes: new
+                    {
+                        @class = "form-check-label fw-bold ms-2",
+                        @for = "soldIndividually"
+                    })
                 </div>
             </div>
+        </div>
+
+        <div class="form-group text-center my-2">
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save me-2"></i> Save
+            </button>
+        </div>
+    </div>
         }
     </div>
 </div>
+
+@section Scripts {
+    @Html.Partial("_ValidationScriptsPartial");
+
+    <script type="text/javascript">
+        function lbsConverter(valNum) {
+            const convertedValue = valNum / 2.2046;
+            document.getElementById("outputGrams").value = convertedValue.toFixed(4);
+        }
+
+        function kgConverter(valNum) {
+            const convertedValue = valNum * 2.2046;
+            document.getElementById("outputPounds").value = convertedValue.toFixed(4);
+        }
+    </script>
+}
