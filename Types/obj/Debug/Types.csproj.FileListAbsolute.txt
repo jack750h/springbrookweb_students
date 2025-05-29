@@ -4,3 +4,9 @@ C:\SpringbrookWeb_Students\Types\obj\Debug\Types.csproj.AssemblyReference.cache
 C:\SpringbrookWeb_Students\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
 C:\SpringbrookWeb_Students\Types\obj\Debug\Types.dll
 C:\SpringbrookWeb_Students\Types\obj\Debug\Types.pdb
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\Types\bin\Debug\Types.dll
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\Types\bin\Debug\Types.pdb
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\Types\obj\Debug\Types.csproj.AssemblyReference.cache
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\Types\obj\Debug\Types.csproj.CoreCompileInputs.cache
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\Types\obj\Debug\Types.dll
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\Types\obj\Debug\Types.pdb

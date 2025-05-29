@@ -7,3 +7,12 @@ C:\SpringbrookWeb_Students\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
 C:\SpringbrookWeb_Students\DAL\obj\Debug\DAL.csproj.Up2Date
 C:\SpringbrookWeb_Students\DAL\obj\Debug\DAL.dll
 C:\SpringbrookWeb_Students\DAL\obj\Debug\DAL.pdb
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\DAL\bin\Debug\DAL.dll
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\DAL\bin\Debug\DAL.pdb
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\DAL\bin\Debug\Types.dll
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\DAL\bin\Debug\Types.pdb
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\DAL\obj\Debug\DAL.csproj.AssemblyReference.cache
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\DAL\obj\Debug\DAL.csproj.Up2Date
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\DAL\obj\Debug\DAL.dll
+C:\Users\DevelopmentStudent1\Desktop\SpringbrookWeb_Students\DAL\obj\Debug\DAL.pdb
