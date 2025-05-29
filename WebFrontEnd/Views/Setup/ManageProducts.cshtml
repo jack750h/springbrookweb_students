@@ -233,6 +233,22 @@
                 </table>
             </div>
 
+            @if (TempData["Error"] == null && (Model == null || !Model.Products.Any()))
+            {
+                if (ViewBag.SearchDone == true)
+                {
+                    <div class="alert alert-primary" style="margin-top: 20px;">
+                        <p style="margin: 0 auto; text-align: center;">No products found with the specified criteria.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-primary" style="margin-top: 20px;">
+                        <p style="margin: 0 auto; text-align: center;">No products found in the database.</p>
+                    </div>
+                }
+            }
+
             <div class="position-relative" style="margin-top: 15px;">
                 <div class="d-flex justify-content-center">
                     <a href="@Url.Action("LoadProductsToScales", "Setup")"
@@ -244,22 +260,6 @@
                 <span class="button-tip d-block text-center" style="font-size: 0.875rem;">
                     * It can take up to 5 minutes.
                 </span>
-                @if (TempData["Error"] == null && (Model == null || !Model.Products.Any()))
-                {
-                    if (ViewBag.SearchDone == true)
-                    {
-                        <div class="alert alert-primary" style="margin-top: 20px;">
-                            <p style="margin: 0 auto; text-align: center;">No products found with the specified criteria.</p>
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="alert alert-primary" style="margin-top: 20px;">
-                            <p style="margin: 0 auto; text-align: center;">No products found in the database.</p>
-                        </div>
-                    }
-                }
-
             </div>
             @{
                 int page = ViewBag.Page ?? 1;
@@ -296,7 +296,8 @@
                         </li>
                         <li class="page-item @(page == 1 ? "disabled" : "")">
                             <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page - 1, pageSize = pageSize })" aria-label="Previous">
-                                <span class="fas fa-angle-left"></span>                            </a>
+                                <span class="fas fa-angle-left"></span>
+                            </a>
                         </li>
                         @if (startPage > 1)
                         {
