@@ -91,7 +91,7 @@ namespace WebFrontEnd.Controllers
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
-            ViewBag.ReportViewer = GenerateInventoryReport(service.GetInventoryDetails());
+            //ViewBag.ReportViewer = GenerateInventoryReport(service.GetInventoryDetails());
 
             return View(service.GetInventorySummary());
         }
@@ -102,15 +102,24 @@ namespace WebFrontEnd.Controllers
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
-            if (string.IsNullOrEmpty(searchString) || string.IsNullOrWhiteSpace(searchString))
+            List<Inventory> inventory = service.GetInventorySummary();
+
+            if (!string.IsNullOrWhiteSpace(searchString))
             {
-                ViewBag.ReportViewer = GenerateInventoryReport(service.GetInventoryDetails());
-                return View(service.GetInventorySummary());
+                //ViewBag.ReportViewer = GenerateInventoryReport(service.GetInventoryDetails());
+                inventory = inventory.Where(prod => prod.EnglishName.ToLower().Contains(searchString.ToLower())).ToList();
             }
 
-            ViewBag.ReportViewer = GenerateInventoryReport(service.GetInventoryDetailsBySearchString(searchString));
+            return View(inventory);
+        }
 
-            return View(service.GetInventorySummary());
+        [HttpPost]
+        public ActionResult AddRemoveProduct(int amt, string addOrRemove)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            return RedirectToAction("Inventory");
         }
 
         private ReportViewer GenerateProductionReport(List<Production> info)

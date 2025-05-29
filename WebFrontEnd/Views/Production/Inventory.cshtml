@@ -30,21 +30,56 @@
                 <table class="table table-light table-striped">
                     <tr>
                         <th>
+                            @Html.DisplayNameFor(model => model.ProdID)
+                        </th>
+                        <th>
                             @Html.DisplayNameFor(model => model.EnglishName)
                         </th>
                         <th>
                             @Html.DisplayNameFor(model => model.QtyInInventory)
                         </th>
+                        <th></th>
                     </tr>
 
                     @foreach (var item in Model)
                     {
                         <tr>
                             <td>
-                                @Html.DisplayFor(modelItem => item.ProdID) - @Html.DisplayFor(modelItem => item.EnglishName)
+                                @Html.DisplayFor(modelItem => item.ProdID)
                             </td>
                             <td>
-                                @Html.DisplayFor(modelItem => item.QtyInInventory)
+                                @Html.DisplayFor(modelItem => item.EnglishName)
+                            </td>
+                            <td>
+                                @if (item.QtyInInventory == 0)
+                                {
+                                    <span style="color: red; font-weight: bold;">0</span>
+                                }
+                                else
+                                {
+                                    <span>@item.QtyInInventory</span>
+                                }
+                            </td>
+                            <td>
+                                <form id="form-@item.ProdID" action="AddRemoveProduct" method="post">
+                                    <input type="hidden" name="prodID" value="@item.ProdID" />
+                                    <button
+                                       data-prodid="@item.ProdID"
+                                       data-addorremove="add"
+                                       name="@item.EnglishName"
+                                       class="btn btn-sm btn-success add-remove-button"
+                                       title="Add">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <button
+                                       data-prodid="@item.ProdID"
+                                       data-addorremove="remove"
+                                       name="@item.EnglishName"
+                                       class="btn btn-sm btn-danger add-remove-button"
+                                       title="Remove">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     }
@@ -53,14 +88,51 @@
         </div>
         <br />
         <div class="text-center">
-            @if ((int)ViewBag.Count > 0)
+            @*@if ((int)ViewBag.Count > 0)
             {
                 @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
             }
             else
             {
                 <h2>There are no results!</h2>
-            }
+            }*@
         </div>
     </div>
 </div>
+<script>
+    document.querySelectorAll('.add-remove-button').forEach((btn, i) => {
+        btn.addEventListener('click', (evt) => {
+            let prodID = btn.getAttribute('data-prodid');
+            let addOrRemove = btn.getAttribute('data-addorremove');
+
+            let form = document.querySelector(`#form-${prodID}`);
+            console.log(form);
+
+            let amt;
+
+            if (addOrRemove == 'add') {
+                amt = prompt(`How much ${btn.name} would you like to add to inventory?`).trim();
+            }
+            else {
+                amt = prompt(`How much ${btn.name} would you like to remove from inventory?`).trim();
+            }
+
+            if (!amt || isNaN(amt) || amt == 0) {
+                evt.preventDefault();
+            }
+            else {
+                form.appendChild(addHiddenFormInput('amt', amt));
+                form.appendChild(addHiddenFormInput('addOrRemove', addOrRemove));
+            }
+        })
+    })
+
+    function addHiddenFormInput(name, value) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+
+        return input;
+    }
+</script>
