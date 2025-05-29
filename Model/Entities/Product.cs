@@ -37,18 +37,22 @@ namespace Model
         public bool SoldIndividually { get; set; }
 
         [Display(Name = "Unit Price")]
+        [Required(ErrorMessage = "Please enter the Unit Price.")]
         [Range(0.01, double.MaxValue, ErrorMessage = "Unit Price must be greater than zero.")]
         public decimal UnitPrice { get; set; }
 
         [Display(Name = "HST")]
+        [Required(ErrorMessage = "Please enter the HST.")]
         [Range(0.01, double.MaxValue, ErrorMessage = "HST must be greater than zero.")]
         public decimal HST { get; set; }
 
         [Display(Name = "Price per KG")]
+        [Required(ErrorMessage = "Please enter the Price per KG.")]
         [Range(0.01, double.MaxValue, ErrorMessage = "Price per KG must be greater than zero.")]
         public decimal PricePerKg { get; set; }
 
         [Display(Name = "Price per Pound")]
+        [Required(ErrorMessage = "Please enter the Unit Price per Round.")]
         [Range(0.01, double.MaxValue, ErrorMessage = "Price per Round must be greater than zero.")]
         public decimal PricePerLbs { get; set; }
 
@@ -56,9 +60,11 @@ namespace Model
         public bool Enabled { get; set; }
 
         [Display(Name = "Best Before Date (Days)")]
+        [Required(ErrorMessage = "Please enter the Best Before Date.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Best Before Date (Days) must be greater than zero.")]
         public int BestBeforeDateDays { get; set; }
 
-        [Display(Name = "SKU?")]
+        [Display(Name = "SKU")]
         public string SKU { get; set; }
     }
 }

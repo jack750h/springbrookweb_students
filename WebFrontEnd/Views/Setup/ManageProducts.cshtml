@@ -4,6 +4,8 @@
     ViewBag.Title = "Manage Products";
 }
 
+@Html.Partial("_StatusMessage")
+
 <div class="container-fluid mt-2">
     <div class="card">
         <div class="card-body">
@@ -73,8 +75,12 @@
 
                                 <div class="row">
                                     <div class="d-flex justify-content-center" style="margin: 0 auto;">
-                                        <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">Search</button>
-                                        <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">Clear Filters</button>
+                                        <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">
+                                            <i class="fas fa-search me-2"></i>Search
+                                        </button>
+                                        <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">
+                                            <i class="fas fa-broom me-2"></i>Clear Filters
+                                        </button>
                                     </div>
                                 </div>
                             </form>
@@ -125,110 +131,106 @@
                         </tr>
                     </thead>
 
-                    @if (Model.Products.Count > 0)
+                    @if (TempData["Error"] == null)
                     {
-                        <tbody>
-                            @foreach (var item in Model.Products)
-                            {
-                                <tr>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.ProdID)
-                                    </td>
-                                    <td>
-                                        @(item.EnglishName.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.EnglishName))
-                                    </td>
-                                    <td>
-                                        @(item.FrenchName.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.FrenchName))
-                                    </td>
-                                    <td>
-                                        @(item.Code.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.Code))
-                                    </td>
-                                    <td class="text-center">
-                                        @if (item.SoldIndividually)
-                                        {
-                                            <i class="fas fa-check fa-lg text-success" title="Yes"></i>
-                                        }
-                                        else
-                                        {
-                                            <i class="fas fa-times fa-lg text-danger" title="No"></i>
-                                        }
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.UnitPrice)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.HST)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.PricePerKg)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.PricePerLbs)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.BestBeforeDateDays)
-                                    </td>
-                                    <td class="text-center">
-                                        @if (item.Enabled)
-                                        {
-                                            <i class="fas fa-check fa-lg text-success" title="Yes"></i>
-                                        }
-                                        else
-                                        {
-                                            <i class="fas fa-times fa-lg text-danger" title="No"></i>
-                                        }
-                                    </td>
-                                    <td>
-                                        <div class="d-flex flex-row gap-1">
-                                            @if (item.Enabled)
+                        if (Model.Products.Count > 0)
+                        {
+                            <tbody>
+                                @foreach (var item in Model.Products)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.ProdID)
+                                        </td>
+                                        <td>
+                                            @(item.EnglishName.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.EnglishName))
+                                        </td>
+                                        <td>
+                                            @(item.FrenchName.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.FrenchName))
+                                        </td>
+                                        <td>
+                                            @(item.Code.IsEmpty() ? "-" : @Html.DisplayFor(modelItem => item.Code))
+                                        </td>
+                                        <td class="text-center">
+                                            @if (item.SoldIndividually)
                                             {
-                                                <a href="@Url.Action("EnableDisableProduct", new { prodID = item.ProdID, value = false })"
-                                                   class="btn btn-sm btn-danger"
-                                                   title="Disable"
-                                                   data-toggle="tooltip">
-                                                    <i class="fas fa-ban"></i>
-                                                </a>
+                                                <i class="fas fa-check fa-lg text-success" title="Yes"></i>
                                             }
                                             else
                                             {
-                                                <a href="@Url.Action("EnableDisableProduct", new { prodID = item.ProdID, value = true })"
-                                                   class="btn btn-sm btn-success"
-                                                   title="Enable"
-                                                   data-toggle="tooltip">
-                                                    <i class="fas fa-check"></i>
-                                                </a>
+                                                <i class="fas fa-times fa-lg text-danger" title="No"></i>
                                             }
-
-                                            <a href="@Url.Action("EditProduct", new { prodID = item.ProdID })"
-                                               class="btn btn-sm btn-warning"
-                                               title="Edit"
-                                               data-toggle="tooltip">
-                                                <i class="fas fa-edit"></i>
-                                            </a>
-
-                                            @if (item.SoldIndividually)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.UnitPrice)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.HST)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.PricePerKg)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.PricePerLbs)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.BestBeforeDateDays)
+                                        </td>
+                                        <td class="text-center">
+                                            @if (item.Enabled)
                                             {
-                                                <a href="@Url.Action("GetProductBarcode", new { prodID = item.ProdID, prodName = item.EnglishName })"
-                                                   class="btn btn-sm btn-dark"
-                                                   title="Get Barcode"
-                                                   data-toggle="tooltip">
-                                                    <i class="fas fa-barcode"></i>
-                                                </a>
+                                                <i class="fas fa-check fa-lg text-success" title="Yes"></i>
                                             }
-                                        </div>
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
+                                            else
+                                            {
+                                                <i class="fas fa-times fa-lg text-danger" title="No"></i>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="d-flex flex-row gap-1">
+                                                @if (item.Enabled)
+                                                {
+                                                    <a href="@Url.Action("EnableDisableProduct", new { prodID = item.ProdID, value = false })"
+                                                       class="btn btn-sm btn-danger"
+                                                       title="Disable"
+                                                       data-toggle="tooltip">
+                                                        <i class="fas fa-ban"></i>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a href="@Url.Action("EnableDisableProduct", new { prodID = item.ProdID, value = true })"
+                                                       class="btn btn-sm btn-success"
+                                                       title="Enable"
+                                                       data-toggle="tooltip">
+                                                        <i class="fas fa-check"></i>
+                                                    </a>
+                                                }
+
+                                                <a href="@Url.Action("EditProduct", new { prodID = item.ProdID })"
+                                                   class="btn btn-sm btn-warning"
+                                                   title="Edit"
+                                                   data-toggle="tooltip">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+
+                                                @if (item.SoldIndividually)
+                                                {
+                                                    <a href="@Url.Action("GetProductBarcode", new { prodID = item.ProdID, prodName = item.EnglishName })"
+                                                       class="btn btn-sm btn-dark"
+                                                       title="Get Barcode"
+                                                       data-toggle="tooltip">
+                                                        <i class="fas fa-barcode"></i>
+                                                    </a>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        }
                     }
                 </table>
-
-                @if (Model.Products.Count == 0)
-                {
-                    <div class="alert alert-primary" style="margin-top: 20px;">
-                        <p style="margin: 0 auto; text-align: center;"> No products found with the specified criteria.</p>
-                    </div>
-                }
             </div>
 
             <div class="position-relative" style="margin-top: 15px;">
@@ -242,6 +244,22 @@
                 <span class="button-tip d-block text-center" style="font-size: 0.875rem;">
                     * It can take up to 5 minutes.
                 </span>
+                @if (TempData["Error"] == null && (Model == null || !Model.Products.Any()))
+                {
+                    if (ViewBag.SearchDone == true)
+                    {
+                        <div class="alert alert-primary" style="margin-top: 20px;">
+                            <p style="margin: 0 auto; text-align: center;">No products found with the specified criteria.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-primary" style="margin-top: 20px;">
+                            <p style="margin: 0 auto; text-align: center;">No products found in the database.</p>
+                        </div>
+                    }
+                }
+
             </div>
             @{
                 int page = ViewBag.Page ?? 1;
@@ -272,9 +290,13 @@
                 <nav aria-label="Product pagination" style="margin-top: 30px;">
                     <ul class="pagination justify-content-center">
                         <li class="page-item @(page == 1 ? "disabled" : "")">
-                            <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page - 1, pageSize = pageSize })" aria-label="Previous">
-                                <span aria-hidden="true">&laquo;</span>
+                            <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = 1, pageSize = pageSize })" aria-label="First">
+                                <span class="fas fa-angle-double-left"></span>
                             </a>
+                        </li>
+                        <li class="page-item @(page == 1 ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page - 1, pageSize = pageSize })" aria-label="Previous">
+                                <span class="fas fa-angle-left"></span>                            </a>
                         </li>
                         @if (startPage > 1)
                         {
@@ -304,7 +326,12 @@
                         }
                         <li class="page-item @(page == totalPages ? "disabled" : "")">
                             <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = page + 1, pageSize = pageSize })" aria-label="Next">
-                                <span aria-hidden="true">&raquo;</span>
+                                <span class="fas fa-angle-right"></span>
+                            </a>
+                        </li>
+                        <li class="page-item @(page == totalPages ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = totalPages, pageSize = pageSize })" aria-label="Last">
+                                <span class="fas fa-angle-double-right"></span>
                             </a>
                         </li>
                     </ul>
