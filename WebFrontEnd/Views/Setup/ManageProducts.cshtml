@@ -13,70 +13,77 @@
                         <i class="fas fa-arrow-left me-2"></i> Go Back
                     </a>
                 </div>
-
-                <div class="position-relative">
-                    <a href="@Url.Action("LoadProductsToScales", "Setup")"
-                       class="btn btn-sitecolor"
-                       style="display:inline-flex; align-items:center;">
-                        <i class="fas fa-rotate-right me-2"></i> Reload Products to Scales
-                    </a>
-                    <span class="button-tip d-block" style="font-size: 0.875rem; position: absolute; top: 100%; left: 0;">
-                        * It can take up to 5 minutes.
-                    </span>
-                </div>
             </div>
 
             <h1 class="mt-2 text-center">Manage Products</h1>
 
-            <div class="dropdown" style="margin-top: 10px;">
-                <button type="button"
-                        class="btn btn-secondary dropdown-toggle"
-                        data-bs-toggle="dropdown">
-                    <i class="fas fa-filter"></i> Filter<span class="caret"></span>
-                </button>
-                <div class="dropdown-menu col-md-4">
-                    <form action="" method="get" id="searchForm">
-                        <div class="row" style="margin: 0 auto;">
-                            <div class="col">
-                                @Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product ID", @id = "idQuery" } })
-                            </div>
-                            <div class="col">
-                                @Html.EditorFor(model => model.NameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product Name", @id = "nameQuery" } })
-                            </div>
-                        </div>
-                        <div class="row" style="margin: 0 auto;">
-                            <div class="col">
-                                @Html.EditorFor(model => model.MinUnitPriceQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Min Unit Price", @id = "minPriceQuery" } })
-                            </div>
-                            <div class="col">
-                                @Html.EditorFor(model => model.MaxUnitPriceQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Max Unit Price", @id = "maxPriceQuery" } })
-                            </div>
-                        </div>
-                        <div class="row" style="margin: 0 auto;">
-                            <div class="col">
-                                @Html.EditorFor(model => model.SKUQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product SKU", @id = "skuQuery" } })
-                            </div>
-                            <div class="col">
-                                @Html.EditorFor(model => model.ProdCodeQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product Code", @id = "prodCodeQuery" } })
-                            </div>
-                        </div>
+            <div class="d-flex justify-content-start gap-2">
+                <div class="position-relative">
+                    <a href="@Url.Action("AddProduct", "Setup")" class="btn btn-success" style="display:inline-flex; align-items:center;">
+                        <i class="fas fa-plus me-2"></i> <b>New</b>
+                    </a>
+                </div>
 
-                        <div class="row" style="margin-top: 15px;">
-                            <input type="checkbox" id="showOnlyEnabledChk" class="display: inline;" name="showOnlyEnabled" value="true" /><span style="color: white; text-align: center;">Show Only Enabled?</span>
-                        </div>
-
-                        <div class="row" style="margin: 0 auto;">
-                            <div class="d-flex justify-content-center">
-                                <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">Search</button>
-                                @*<input id="clearFiltersBtn" type="button" class="btn btn-secondary" value="Clear Filters" style="width: 12em; margin: 8px;" />*@
-                                <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">Clear Filters</button>
-                            </div>
-                        </div>
-                    </form>
+                <div class="position-relative">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#filterModal" class="btn btn-secondary">
+                        <i class="fas fa-filter"></i> Filter
+                    </a>
                 </div>
             </div>
 
-            <div>
+            <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content border-dark">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="filterModalLabel">
+                                <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Products</b>
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form action="" method="get" id="searchForm">
+                                <div class="row" style="margin: 0 auto;">
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.IDQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product ID", @id = "idQuery" } })
+                                    </div>
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.NameQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product Name", @id = "nameQuery" } })
+                                    </div>
+                                </div>
+                                <div class="row" style="margin: 0 auto;">
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.MinUnitPriceQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Min Unit Price", @id = "minPriceQuery" } })
+                                    </div>
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.MaxUnitPriceQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Max Unit Price", @id = "maxPriceQuery" } })
+                                    </div>
+                                </div>
+                                <div class="row" style="margin: 0 auto;">
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.SKUQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product SKU", @id = "skuQuery" } })
+                                    </div>
+                                    <div class="col">
+                                        @Html.EditorFor(model => model.ProdCodeQuery, new { htmlAttributes = new { @style = "margin-top: 15px;", @class = "form-control  search-text", @placeholder = "Product Code", @id = "prodCodeQuery" } })
+                                    </div>
+                                </div>
+
+                                <div style="padding: 1em;">
+                                    <input type="checkbox" id="showOnlyEnabledChk" name="showOnlyEnabled" value="true" /> Show Only Enabled?
+                                </div>
+
+                                <div class="row">
+                                    <div class="d-flex justify-content-center" style="margin: 0 auto;">
+                                        <button type="submit" class="btn btn-sitecolor" style="margin: 8px;">Search</button>
+                                        <button id="clearFiltersBtn" type="button" class="btn btn-secondary" style="margin: 8px;">Clear Filters</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
                 <table class="table table-striped table-light text-center">
                     <thead class="bg-black text-white">
                         <tr class="align-middle">
@@ -114,9 +121,6 @@
                                 @Html.DisplayNameFor(model => model.DisplayProduct.Enabled)
                             </th>
                             <th>
-                                <a href="@Url.Action("AddProduct", "Setup")" class="btn btn-success" style="display:inline-flex; align-items:center;">
-                                    <i class="fas fa-plus me-2"></i> <b>New</b>
-                                </a>
                             </th>
                         </tr>
                     </thead>
@@ -218,6 +222,26 @@
                         </tbody>
                     }
                 </table>
+
+                @if (Model.Products.Count == 0)
+                {
+                    <div class="alert alert-primary" style="margin-top: 20px;">
+                        <p style="margin: 0 auto; text-align: center;"> No products found with the specified criteria.</p>
+                    </div>
+                }
+            </div>
+
+            <div class="position-relative" style="margin-top: 15px;">
+                <div class="d-flex justify-content-center">
+                    <a href="@Url.Action("LoadProductsToScales", "Setup")"
+                       class="btn btn-sitecolor"
+                       style="display:inline-flex; align-items:center;">
+                        <i class="fas fa-rotate-right me-2"></i> Reload Products to Scales
+                    </a>
+                </div>
+                <span class="button-tip d-block text-center" style="font-size: 0.875rem;">
+                    * It can take up to 5 minutes.
+                </span>
             </div>
             @{
                 int page = ViewBag.Page ?? 1;
@@ -285,12 +309,6 @@
                         </li>
                     </ul>
                 </nav>
-            }
-            else
-            {
-                <div class="alert alert-primary" style="margin-top: 20px;">
-                    <p style="margin: 0 auto; text-align: center;">No products found with the specified criteria.</p>
-                </div>
             }
         </div>
     </div>

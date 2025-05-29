@@ -1,32 +1,29 @@
-﻿<!DOCTYPE html>
+﻿@{
+    ViewBag.Title = $"Barcode for {ViewBag.ProductName}";
+}
 
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Barcode</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+39&display=swap" rel="stylesheet">
+<div class="container-fluid mt-2">
+    <div class="card">
+        <div class="card-body text-center">
+            <div class="d-flex justify-content-between text-center">
+                <div class="position-relative">
+                    <a href="@Url.Action("ManageProducts", "Setup")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                        <i class="fas fa-arrow-left me-2"></i> Go Back
+                    </a>
+                </div>
+            </div>
 
-</head>
-<body>
-    <div>
-        <a href="@Url.Action("ManageProducts", "Setup")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
-            <i class="fas fa-arrow-left me-2"></i> Go Back
-        </a>
+            <h1 class="mt-2 text-center">Barcode for @ViewBag.ProductName</h1>
+            <p style="font-family: 'Libre Barcode 39'; font-size: 4em;">*@ViewBag.Barcode*</p>
+            <h4>SKU</h4>
+            @if (ViewBag.SKU != "")
+            {
+                <p style="font-family: 'Libre Barcode 39'; font-size: 4em;">*@ViewBag.SKU*</p>
+            }
+            else
+            {
+                <p>No SKU setup for this product.</p>
+            }
+        </div>
     </div>
-    <div>
-        <p style="margin-left:50px;">Barcode</p>
-        <p style="margin-left:50px; font-family: 'Libre Barcode 39'; font-size: 4em;">*@ViewBag.Barcode*</p>
-        <p style="margin-left:50px;">SKU</p>
-        @if (ViewBag.SKU != "")
-        {
-            <p style="margin-left:50px; font-family: 'Libre Barcode 39'; font-size: 4em;">*@ViewBag.SKU*</p>
-        }
-        else
-        { <p style="margin-left:50px;">No SKU setup for this product</p>}
-
-        <p style="margin-left:100px; font-size:2em;">@ViewBag.BarcodeText</p>
-    </div>
-</body>
-</html>
+</div>
