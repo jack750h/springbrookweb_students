@@ -109,7 +109,7 @@ namespace Repository
         {
             List<Inventory> info = new List<Inventory>();
 
-            DataTable dt = db.GetData("spGetInventorySummary");
+            DataTable dt = db.GetData("spGetAllInventoryCounts");
 
             foreach(DataRow row in dt.Rows)
             {
