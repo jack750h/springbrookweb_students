@@ -19,7 +19,7 @@
             <div class="container my-4">
                 <div class="row">
                     <div class="col">
-                        @Html.TextBox("searchString", null, new { @class = "form-control border-dark", @placeholder = "Search..." })
+                        @Html.TextBox("searchString", null, new { @id = "searchStringInput", @class = "form-control border-dark", @placeholder = "Search..." })
                     </div>
                 </div>
             </div>
@@ -43,7 +43,7 @@
 
                     @foreach (var item in Model)
                     {
-                        <tr>
+                        <tr id="row-@item.ProdID">
                             <td>
                                 @Html.DisplayFor(modelItem => item.ProdID)
                             </td>
@@ -63,22 +63,23 @@
                             <td>
                                 <form id="form-@item.ProdID" action="AddRemoveProduct" method="post">
                                     <input type="hidden" name="prodID" value="@item.ProdID" />
-                                    <button
-                                       data-prodid="@item.ProdID"
-                                       data-addorremove="add"
-                                       name="@item.EnglishName"
-                                       class="btn btn-sm btn-success add-remove-button"
-                                       title="Add">
+                                    @*<button data-prodid="@item.ProdID"
+                                            data-addorremove="add"
+                                            name="@item.EnglishName"
+                                            class="btn btn-sm btn-success add-remove-button"
+                                            title="Add">
                                         <i class="fas fa-plus"></i>
-                                    </button>
-                                    <button
-                                       data-prodid="@item.ProdID"
-                                       data-addorremove="remove"
-                                       name="@item.EnglishName"
-                                       class="btn btn-sm btn-danger add-remove-button"
-                                       title="Remove">
-                                        <i class="fas fa-minus"></i>
-                                    </button>
+                                    </button>*@
+                                    @if (item.QtyInInventory > 0)
+                                    {
+                                        <button data-prodid="@item.ProdID"
+                                                data-addorremove="remove"
+                                                name="@item.EnglishName"
+                                                class="btn btn-sm btn-danger add-remove-button"
+                                                title="Mark as Deleted">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                    }
                                 </form>
                             </td>
                         </tr>
@@ -100,6 +101,10 @@
     </div>
 </div>
 <script>
+    let searchString = document.querySelector('#searchStringInput').value;
+
+    let currentlyHighlighted = highlightRow();
+
     document.querySelectorAll('.add-remove-button').forEach((btn, i) => {
         btn.addEventListener('click', (evt) => {
             let prodID = btn.getAttribute('data-prodid');
@@ -111,18 +116,29 @@
             let amt;
 
             if (addOrRemove == 'add') {
-                amt = prompt(`How much ${btn.name} would you like to add to inventory?`).trim();
+                amt = prompt(`How much ${btn.name.trim()} would you like to add to inventory?`);
             }
             else {
-                amt = prompt(`How much ${btn.name} would you like to remove from inventory?`).trim();
+                amt = prompt(`How much ${btn.name.trim()} would you like to delete from inventory?`);
             }
 
-            if (!amt || isNaN(amt) || amt == 0) {
+            if (!amt || isNaN(amt) || amt <= 0 || amt.trim().length === 0) {
                 evt.preventDefault();
+
+                if (isNaN(amt) || amt < 0) {
+                    alert("Invalid entry. Please try again!");
+                }
+
+                if (!!currentlyHighlighted) {
+                    currentlyHighlighted.classList.remove('table-primary');
+                }
+
+                currentlyHighlighted = highlightRow(prodID);
             }
             else {
                 form.appendChild(addHiddenFormInput('amt', amt));
                 form.appendChild(addHiddenFormInput('addOrRemove', addOrRemove));
+                form.appendChild(addHiddenFormInput('searchString', searchString))
             }
         })
     })
@@ -134,5 +150,24 @@
         input.value = value;
 
         return input;
+    }
+
+    function highlightRow(id = null) {
+        var anchor = window.location.hash;
+
+        if (!anchor && !!id) {
+            anchor = `#row-${id}`;
+        }
+
+        if (!!anchor) {
+            let tr = document.querySelector(`${anchor}`);
+            console.log(tr);
+
+            tr.classList.add('table-primary');
+
+            return tr;
+        }
+
+        return null;
     }
 </script>

@@ -144,3 +144,7 @@ h4 .card-title {
 .hidden {
     display: none;
 }
+
+.highlighted-row {
+    background-color: #8dbfea !important;
+}

@@ -3,6 +3,7 @@ using Repository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -55,6 +56,11 @@ namespace Service
         public List<Inventory> GetInventoryDetailsBySearchString(string searchString)
         {
             return repo.GetInventoryDetailsBySearchString(searchString);
+        }
+
+        public bool MarkInventoryAsDeleted(int prodID, int amtToDelete)
+        {
+            return repo.MarkInventoryAsDeleted(prodID, amtToDelete);
         }
     }
 }

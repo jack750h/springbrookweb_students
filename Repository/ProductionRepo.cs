@@ -152,6 +152,17 @@ namespace Repository
             return info;
         }
 
+        public bool MarkInventoryAsDeleted(int prodID, int amtToDelete)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@ProdID", SqlDbType.Int, int.MaxValue, prodID, ParameterDirection.Input),
+                new ParmStruct("@AmtToDelete", SqlDbType.Int, int.MaxValue, amtToDelete, ParameterDirection.Input)
+            };
+
+            return db.SendData("spMarkInventoryAsDeleted", parms) > 0;
+        }
+
         private static Inventory PopulateInventoryDetailsObj(DataRow row)
         {
             return new Inventory
