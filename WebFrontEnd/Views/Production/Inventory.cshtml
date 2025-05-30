@@ -107,38 +107,44 @@
 
     document.querySelectorAll('.add-remove-button').forEach((btn, i) => {
         btn.addEventListener('click', (evt) => {
-            let prodID = btn.getAttribute('data-prodid');
-            let addOrRemove = btn.getAttribute('data-addorremove');
+            try {
+                let prodID = btn.getAttribute('data-prodid');
+                console.log(prodID);
+                let addOrRemove = btn.getAttribute('data-addorremove');
 
-            let form = document.querySelector(`#form-${prodID}`);
-            console.log(form);
+                let form = document.querySelector(`#form-${prodID}`);
+                console.log(form);
 
-            let amt;
+                let amt;
 
-            if (addOrRemove == 'add') {
-                amt = prompt(`How much ${btn.name.trim()} would you like to add to inventory?`);
-            }
-            else {
-                amt = prompt(`How much ${btn.name.trim()} would you like to delete from inventory?`);
-            }
-
-            if (!amt || isNaN(amt) || amt <= 0 || amt.trim().length === 0) {
-                evt.preventDefault();
-
-                if (isNaN(amt) || amt < 0) {
-                    alert("Invalid entry. Please try again!");
+                if (addOrRemove == 'add') {
+                    amt = prompt(`How much ${btn.name.trim()} would you like to add to inventory?`);
+                }
+                else {
+                    amt = prompt(`How much ${btn.name.trim()} would you like to delete from inventory?`);
                 }
 
-                if (!!currentlyHighlighted) {
-                    currentlyHighlighted.classList.remove('table-primary');
-                }
+                if (!amt || isNaN(amt) || amt <= 0 || amt.trim().length === 0) {
+                    evt.preventDefault();
 
-                currentlyHighlighted = highlightRow(prodID);
+                    if (isNaN(amt) || amt < 0) {
+                        alert("Invalid entry. Please try again!");
+                    }
+
+                    if (!!currentlyHighlighted) {
+                        currentlyHighlighted.classList.remove('table-primary');
+                    }
+
+                    currentlyHighlighted = highlightRow(prodID);
+                }
+                else {
+                    form.appendChild(addHiddenFormInput('amt', amt));
+                    form.appendChild(addHiddenFormInput('addOrRemove', addOrRemove));
+                    form.appendChild(addHiddenFormInput('searchString', searchString))
+                }
             }
-            else {
-                form.appendChild(addHiddenFormInput('amt', amt));
-                form.appendChild(addHiddenFormInput('addOrRemove', addOrRemove));
-                form.appendChild(addHiddenFormInput('searchString', searchString))
+            catch (error) {
+                console.log(error);
             }
         })
     })
