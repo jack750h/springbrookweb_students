@@ -32,8 +32,9 @@
             </div>
             <div class="card text-center" style="height: 300px;">
                 <div class="card-body" style="flex: none; margin: auto;">
-                    <i class="fas fa-computer fa-5x sitecolor"></i>
-                    @Html.ActionLink("Go", "Index", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#setupModal" class="stretched-link">
+                        <i class="fas fa-computer fa-5x sitecolor"></i>
+                    </a>
                     <h4 class="card-title" style="margin-top: 12px; margin-bottom: 0;">Setup</h4>
                 </div>
             </div>
@@ -44,29 +45,94 @@
 <!-- Production Options Modal -->
 <div class="modal fade" id="productionModal" tabindex="-1" aria-labelledby="productionModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-dark">
+        <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="productionModalLabel">
-                    <i class="fas fa-robot me-2 sitecolor"></i><b>Production Options</b>
+                    <i class="fas fa-robot me-2 sitecolor"></i><b>Production</b>
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body text-center">
-                <div class="d-grid gap-2">
-                    <a href="@Url.Action("Index", "Production")" class="btn btn-sitecolor">
-                        <i class="fas fa-file-alt me-2"></i>Production Report
-                    </a>
-
-                    <a href="@Url.Action("SearchByDatesAndLot", "Production")" class="btn btn-sitecolor">
-                        <i class="fas fa-search me-2"></i>Search by Dates / Lot Number
-                    </a>
-
-                    <a href="@Url.Action("Inventory", "Production")" class="btn btn-sitecolor">
-                        <i class="fas fa-box-open me-2"></i>Product Inventory
-                    </a>
+                <div class="card-group">
+                    <div class="card  text-center">
+                        <div class="card-body">
+                            <i class="fas fa-file fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "Index", "Production", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Production Report</h5>
+                            <p class="card-text">Generate a production report by product.</p>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="card-group">
+                    <div class="card  text-center">
+                        <div class="card-body">
+                            <i class="fas fa-search fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "SearchByDatesAndLot", "Production", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Search by Dates / Lot Number</h5>
+                            <p class="card-text">View production reports by dates and lot numbers.</p>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="card-group">
+                    <div class="card  text-center">
+                        <div class="card-body">
+                            <i class="fas fa-box-open fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "Inventory", "Production", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Product Inventory</h5>
+                            <p class="card-text">View and update inventory counts.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
+<div class="modal fade" id="setupModal" tabindex="-1" aria-labelledby="setupModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="setupModalLabel">
+                    <i class="fas fa-computer me-2 sitecolor"></i><b>Setup</b>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="card-group">
+                    <div class="card  text-center">
+                        <div class="card-body">
+                            <i class="fa-solid fa-box fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "ManageProducts", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Manage Products</h5>
+                            <p class="card-text">View, add, edit, enable and disable products.</p>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="card-group">
+                    <div class="card  text-center">
+                        <div class="card-body">
+                            <i class="fas fa-people-group fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "ManageCustomers", "Setup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Manage Customers</h5>
+                            <p class="card-text">View, add, and edit customers.</p>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="card-group">
+                    <div class="card  text-center">
+                        <div class="card-body">
+                            <i class="fas fa-users-gear fa-3x sitecolor"></i>
+                            @Html.ActionLink("Go", "ManageAccounts", "Login", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                            <h5 class="card-title" style="margin-top: 12px;">Manage Accounts</h5>
+                            <p class="card-text">View and edit accounts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
