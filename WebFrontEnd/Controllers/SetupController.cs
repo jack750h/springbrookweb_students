@@ -195,11 +195,7 @@ namespace WebFrontEnd.Controllers
                     {
                         if (minUnitPriceQuery > maxUnitPriceQuery)
                         {
-                            ViewBag.ErrorMsg = "Maximum unit price cannot be less than minimum unit price!";
-                            return View(new ProductFilterViewModel
-                            {
-                                Products = filteredProducts
-                            });
+                            ViewBag.ErrorMsg = "Maximum unit price must be upper than the minimum unit price.";
                         }
                         else
                         {
