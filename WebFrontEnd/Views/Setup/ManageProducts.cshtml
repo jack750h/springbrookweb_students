@@ -295,22 +295,6 @@
                 </div>
             </div>
 
-            @if (TempData["Error"] == null && (Model == null || !Model.Products.Any()))
-            {
-                if (ViewBag.SearchDone == true)
-                {
-                    <div class="alert alert-primary" style="margin-top: 20px;">
-                        <p style="margin: 0 auto; text-align: center;">No products found with the specified criteria.</p>
-                    </div>
-                }
-                else
-                {
-                    <div class="alert alert-primary" style="margin-top: 20px;">
-                        <p style="margin: 0 auto; text-align: center;">No products found in the database.</p>
-                    </div>
-                }
-            }
-
             @{
                 int page = ViewBag.Page ?? 1;
                 int pageSize = ViewBag.PageSize ?? 10;
