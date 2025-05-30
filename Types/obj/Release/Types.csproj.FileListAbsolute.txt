@@ -1,6 +1,0 @@
-C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Types\bin\Release\Types.dll
-C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Types\bin\Release\Types.pdb
-C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Types\obj\Release\Types.csproj.AssemblyReference.cache
-C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Types\obj\Release\Types.csproj.CoreCompileInputs.cache
-C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Types\obj\Release\Types.dll
-C:\Advatek\advProjects\SpringBrookFarms\SpringbrookWeb\Types\obj\Release\Types.pdb
