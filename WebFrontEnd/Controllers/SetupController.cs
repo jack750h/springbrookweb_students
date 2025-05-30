@@ -125,7 +125,7 @@ namespace WebFrontEnd.Controllers
 
                 if (info.Errors.Count == 0)
                 {
-                    TempData["Success"] = "Customer updated successfully.";
+                    TempData["Success"] = "Customer edited successfully.";
                     return RedirectToAction("ManageCustomers");
                 }
 
@@ -264,7 +264,7 @@ namespace WebFrontEnd.Controllers
 
                 if (info.Errors.Count == 0)
                 {
-                    TempData["Success"] = "Product updated successfully.";
+                    TempData["Success"] = "Product edited successfully.";
                     return RedirectToAction("ManageProducts");
                 }
 
