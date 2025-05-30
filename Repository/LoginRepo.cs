@@ -103,7 +103,7 @@ namespace Repository
             return (int)db.GetValue("spDoesUsernameExist", parms) > 0;
         }
 
-        public bool CreateAccount(Login info)
+        public Login CreateAccount(Login info)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
@@ -115,12 +115,22 @@ namespace Repository
                 new ParmStruct("@AccessID", SqlDbType.Int, 0, info.AccessID, ParameterDirection.Input)
             };
 
-            return db.SendData("spCreateAccount", parms) > 0;
+            int affected = db.SendData("spCreateAccount", parms);
+
+            if (affected < 0)
+            {
+                info.AddError(new ValidationError(
+                    "There was a problem creating the account, " +
+                    "please contact your system administrators.",
+                    ErrorType.System));
+            }
+
+            return info;
         }
 
-        public bool EditAccount(Login info)
+        public Login EditAccount(Login info)
         {
-            if (string.IsNullOrEmpty(info.Password) || string.IsNullOrWhiteSpace(info.Password))
+            if (string.IsNullOrEmpty(info.Password) || string.IsNullOrWhiteSpace(info.ConfirmPassword))
             {
                 List<ParmStruct> parms = new List<ParmStruct>
                 {
@@ -131,7 +141,17 @@ namespace Repository
                     new ParmStruct("@AccessID", SqlDbType.Int, 0, info.AccessID, ParameterDirection.Input)
                 };
 
-                return db.SendData("spEditAccountNoPassword", parms) > 0;
+                int affected = db.SendData("spEditAccountNoPassword", parms);
+
+                if (affected < 0)
+                {
+                    info.AddError(new ValidationError(
+                        "There was a problem editing the account, " +
+                        "please contact your system administrators.",
+                        ErrorType.System));
+                }
+                return info;
+
             }
             else
             {
@@ -145,7 +165,17 @@ namespace Repository
                     new ParmStruct("@AccessID", SqlDbType.Int, 0, info.AccessID, ParameterDirection.Input)
                 };
 
-                return db.SendData("spEditAccountAndPassword", parms) > 0;
+                int affected = db.SendData("spEditAccountAndPassword", parms);
+
+                if (affected < 0)
+                {
+                    info.AddError(new ValidationError(
+                        "There was a problem editing the account, " +
+                        "please contact your system administrators.",
+                        ErrorType.System));
+                }
+
+                return info;
             }
         }
 

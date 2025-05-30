@@ -2,9 +2,11 @@
 using Repository;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Types;
 
 namespace Service
 {
@@ -47,14 +49,52 @@ namespace Service
             return repo.DoesUsernameExist(username);
         }
 
-        public bool CreateAccount(Login info)
+        public Login CreateAccount(Login info)
         {
-            return repo.CreateAccount(info);
+                return repo.CreateAccount(info);
+        }
+        public Login EditAccount(Login info)
+        {
+            if(ValidateEditLogin(info))
+                return repo.EditAccount(info);
+
+            return info;
         }
 
-        public bool EditAccount(Login info)
+        #region Validations
+        public List<ValidationResult> ValidateLogin(Login login)
         {
-            return repo.EditAccount(info);
+            var results = new List<ValidationResult>();
+            var context = new ValidationContext(login);
+            Validator.TryValidateObject(login, context, results, true);
+
+            if (!string.IsNullOrWhiteSpace(login.Username) && login.UserID == 0)
+            {
+                if (DoesUsernameExist(login.Username))
+                {
+                    results.Add(new ValidationResult("This username is already taken. Please choose a different one.", new[] { nameof(login.Username) }));
+                }
+            }
+
+            return results;
         }
+
+        public bool ValidateEditLogin(Login login)
+        {
+            // Validate Entity
+            List<ValidationResult> results = new List<ValidationResult>();
+            Validator.TryValidateObject(login, new ValidationContext(login), results, true);
+
+            foreach (ValidationResult e in results)
+            {
+                if (e.MemberNames.Contains(nameof(Login.Password)))
+                    continue;
+
+                login.AddError(new ValidationError(e.ErrorMessage, ErrorType.Model));
+            }
+
+            return login.Errors.Count == 0;
+        }
+        #endregion
     }
 }

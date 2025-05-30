@@ -73,178 +73,153 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult ManageAccounts()
         {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
+            try
             {
+                if (IsAdmin())
+                {
+                    return View(service.GetAccounts());
+                }
+
                 return RedirectToAction("NoPermission", "Login");
             }
-            else
+            catch (Exception ex)
             {
-                return View(service.GetAccounts());
+                TempData["Error"] = "There was a problem retrieving the accounts, " +
+                    "please contact your system administrators.";
+                Console.Write(ex.ToString());
+                return View();
             }
         }
 
         public ActionResult CreateAccount()
         {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
+            try
             {
+                if (IsAdmin()){
+
+                    ViewBag.AccessLevels = service.GetAccessLevels();
+
+                    return View(new Login());
+                }
+
                 return RedirectToAction("NoPermission", "Login");
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.AccessLevels = service.GetAccessLevels();
-
-                return View(new Login());
+                TempData["Error"] = "There was a problem retrieving the access levels, " +
+                    "please contact your system administrators.";
+                Console.Write(ex.ToString());
+                return RedirectToAction("ManageAccounts");
             }
         }
 
         [HttpPost]
         public ActionResult CreateAccount(Login info)
         {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
+            try
             {
+                if (IsAdmin())
+                {
+                    ViewBag.AccessLevels = service.GetAccessLevels();
+
+                    ModelHelpers.ReplaceNullStringsWithEmpty(info);
+
+                    var validationResults = service.ValidateLogin(info);
+
+                    if (!validationResults.Any())
+                    {
+                        service.CreateAccount(info);
+                        TempData["Success"] = "Account created successfully.";
+                        return RedirectToAction("ManageAccounts");
+                    }
+
+                    // Push validation results into ModelState
+                    foreach (var error in validationResults)
+                    {
+                        foreach (var member in error.MemberNames.DefaultIfEmpty(""))
+                        {
+                            ModelState.AddModelError(member, error.ErrorMessage);
+                        }
+                    }
+
+                    return View(info);
+                }
+
                 return RedirectToAction("NoPermission", "Login");
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.AccessLevels = service.GetAccessLevels();
-                Regex email = new Regex(@".+\@.+\..+");
+                TempData["Error"] = "There was a problem creating the account, " +
+                    "please contact your system administrators.";
+                Console.Write(ex.ToString());
 
-                if (string.IsNullOrEmpty(info.Username) || string.IsNullOrWhiteSpace(info.Username) || info.Username.Length > 50)
-                {
-                    ViewBag.Msg = "Username is required and cannot be more than 50 characters!";
-                    return View(info);
-                }
-                try
-                {
-                    if (service.DoesUsernameExist(info.Username))
-                    {
-                        ViewBag.Msg = "Username already exists! Please try another.";
-                        return View(info);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    ViewBag.Msg = $"{ex.Message}{Environment.NewLine}There was a problem creating that account, please contact your system administrators!";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.FirstName) || string.IsNullOrWhiteSpace(info.FirstName) || info.FirstName.Length > 100)
-                {
-                    ViewBag.Msg = "First Name is required and cannot be more than 100 characters!";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.LastName) || string.IsNullOrWhiteSpace(info.LastName) || info.LastName.Length > 100)
-                {
-                    ViewBag.Msg = "Last Name is required and cannot be more than 100 characters!";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.EmailAddress) || string.IsNullOrWhiteSpace(info.EmailAddress) || !email.IsMatch(info.EmailAddress))
-                {
-                    ViewBag.Msg = "Email Address is required and must be in a valid format!";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.Password) || string.IsNullOrWhiteSpace(info.Password))
-                {
-                    ViewBag.Msg = "Password is required!";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.ConfirmPassword) || string.IsNullOrWhiteSpace(info.ConfirmPassword))
-                {
-                    ViewBag.Msg = "Confirm Password is required!";
-                    return View(info);
-                }
-                if (info.Password != info.ConfirmPassword)
-                {
-                    ViewBag.Msg = "Passwords do not match!";
-                    return View(info);
-                }
-                try
-                {
-                    if (!service.CreateAccount(info))
-                    {
-                        ViewBag.Msg = "There was a problem creating that account, please contact your system administrators!";
-                        return View(info);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    ViewBag.Msg = $"{ex.Message}{Environment.NewLine}There was a problem creating that account, please contact your system administrators!";
-                    return View(info);
-                }
-
-                return RedirectToAction("ManageAccounts");
+                return View(info);
             }
         }
 
         public ActionResult EditAccount(int userID)
         {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
+            try
             {
+                if (IsAdmin())
+                {
+                    ViewBag.AccessLevels = service.GetAccessLevels();
+
+                    return View(service.GetAccount(userID));
+                }
+
                 return RedirectToAction("NoPermission", "Login");
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.AccessLevels = service.GetAccessLevels();
+                TempData["Error"] = "There was a problem retrieving the access levels, " +
+                    "please contact your system administrators.";
+                Console.Write(ex.ToString());
 
-                return View(service.GetAccount(userID));
+                return RedirectToAction("ManageAccounts");
             }
         }
 
         [HttpPost]
         public ActionResult EditAccount(Login info)
         {
-            if (Session["Username"] == null || (int)Session["Access"] > 1)
+            try
             {
+                if (IsAdmin())
+                {
+                    ViewBag.AccessLevels = service.GetAccessLevels();
+
+                    ModelHelpers.ReplaceNullStringsWithEmpty(info);
+
+                    info = service.EditAccount(info);
+
+                    if (info.Errors.Count == 0)
+                    {
+                        TempData["Success"] = "Account edited successfully.";
+                        return RedirectToAction("ManageAccounts");
+                    }
+
+                    return View(info);
+                }
+
                 return RedirectToAction("NoPermission", "Login");
             }
-            else
+            catch (Exception ex)
             {
-                ViewBag.AccessLevels = service.GetAccessLevels();
-                Regex email = new Regex(@".+\@.+\..+");
+                TempData["Error"] = "There was a problem editing the account, " +
+                    "please contact your system administrators.";
+                Console.Write(ex.ToString());
 
-                if (string.IsNullOrEmpty(info.FirstName) || string.IsNullOrWhiteSpace(info.FirstName) || info.FirstName.Length > 100)
-                {
-                    ViewBag.Msg = "First Name is required and cannot be more than 100 characters!";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.LastName) || string.IsNullOrWhiteSpace(info.LastName) || info.LastName.Length > 100)
-                {
-                    ViewBag.Msg = "Last Name is required and cannot be more than 100 characters!";
-                    return View(info);
-                }
-                if (string.IsNullOrEmpty(info.EmailAddress) || string.IsNullOrWhiteSpace(info.EmailAddress) || !email.IsMatch(info.EmailAddress))
-                {
-                    ViewBag.Msg = "Email Address is required and must be in a valid format!";
-                    return View(info);
-                }
-                if (!string.IsNullOrEmpty(info.Password) || !string.IsNullOrWhiteSpace(info.Password))
-                {
-                    if (string.IsNullOrEmpty(info.ConfirmPassword) || string.IsNullOrWhiteSpace(info.ConfirmPassword))
-                    {
-                        ViewBag.Msg = "Confirm Password is required!";
-                        return View(info);
-                    }
-                    if (info.Password != info.ConfirmPassword)
-                    {
-                        ViewBag.Msg = "Passwords do not match!";
-                        return View(info);
-                    }
-                }
-                try
-                {
-                    if (!service.EditAccount(info))
-                    {
-                        ViewBag.Msg = "There was a problem saving that account, please contact your system administrators!";
-                        return View(info);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    ViewBag.Msg = $"{ex.Message}{Environment.NewLine}There was a problem saving that account, please contact your system administrators!";
-                    return View(info);
-                }
-
-                return RedirectToAction("ManageAccounts");
+                return View(info);
             }
         }
+
+        #region ValidateAdmin
+        public bool IsAdmin()
+        {
+            return Session["Username"] != null && (int)Session["Access"] == 1;
+        }
+
+        #endregion
     }
 }
