@@ -91,19 +91,19 @@ footer p {
 .pagination .page-link {
     color: black !important;
     background-color: #fff !important;
-    border: 1px solid #dee2e6;
+    border: 1px solid #e6e2de;
 }
 
 .pagination .page-item.active .page-link {
     color: #fff !important;
-    background-color: #40729d !important;
-    border-color: #40729d !important;
+    background-color: #9d4440 !important;
+    border-color: #9d4440 !important;
 }
 
 .pagination .page-link:focus, .pagination .page-link:hover {
     color: #254a6b !important;
     background-color: #e9ecef !important;
-    border-color: #dee2e6;
+    border-color: #e6e2de;
 }
 
 .assisstive-text {
@@ -152,9 +152,4 @@ input[type="checkbox"]:checked {
 
 .hidden {
     display: none;
-}
-
-.barcode {
-    font-family: 'Libre Barcode 39';
-    font-size: 4em;
 }
