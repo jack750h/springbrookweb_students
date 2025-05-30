@@ -4,6 +4,8 @@
     ViewBag.Title = "Manage Products";
 }
 
+<link rel="stylesheet" href="~">
+
 @Html.Partial("_StatusMessage")
 
 <div class="container-fluid mt-2">
@@ -285,11 +287,17 @@
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
-                        <div class="modal-body text-center">
+                        <div id="barcodeScreen" class="modal-body text-center">
                             <h4>Barcode</h4>
                             <p id="barcode" class="barcode"></p>
                             <h4>SKU</h4>
                             <p id="sku"></p>
+
+                            <div>
+                                <button id="printBarcode" class="btn btn-sitecolor" onclick="printBarcode();">
+                                    <i class="fas fa-print"></i> Print
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -472,7 +480,17 @@
         }
     }
 
-    function fillEditFields(prod) {
-        console.log("In edit function for " + prod);
-    } 
+    function printBarcode() {
+        var html = "<html><link rel='stylesheet' href='/Content/Barcode.css'>";
+        html += document.querySelector("#barcodeScreen").innerHTML;
+
+        html += "</html>";
+
+        var printWin = window.open('', '', 'left=0,top=0,width=1,height=1,toolbar=0,scrollbars=0,status  =0');
+        printWin.document.write(html);
+        printWin.document.close();
+        printWin.focus();
+        printWin.print();
+        printWin.close();
+    }
 </script>
