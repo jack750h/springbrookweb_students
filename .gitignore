@@ -275,3 +275,7 @@ __pycache__/
 *.cache
 *.dll
 *.cache
+Repository/obj/Debug/Repository.csproj.AssemblyReference.cache
+Repository/obj/Debug/Repository.csproj.AssemblyReference.cache
+Service/obj/Debug/Service.csproj.AssemblyReference.cache
+WebFrontEnd/obj/Debug/WebFrontEnd.csproj.AssemblyReference.cache
