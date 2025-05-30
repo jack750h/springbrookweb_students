@@ -14,16 +14,9 @@
             </div>
 
             <h1 class="mt-2 text-center">Barcode for @ViewBag.ProductName</h1>
-            <p style="font-family: 'Libre Barcode 39'; font-size: 4em;">*@ViewBag.Barcode*</p>
+            <p id="barcode" class="barcode"></p>
             <h4>SKU</h4>
-            @if (ViewBag.SKU != "")
-            {
-                <p style="font-family: 'Libre Barcode 39'; font-size: 4em;">*@ViewBag.SKU*</p>
-            }
-            else
-            {
-                <p>No SKU setup for this product.</p>
-            }
+            <p id="sku"></p>
         </div>
     </div>
 </div>

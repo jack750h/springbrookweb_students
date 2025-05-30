@@ -334,17 +334,12 @@ namespace WebFrontEnd.Controllers
             return RedirectToAction("ManageProducts");
         }
 
-        public ActionResult GetProductBarcode(int prodID, string prodName)
+        [HttpGet]
+        public JsonResult GetProductInfo(int id)
         {
-            if (Session["Username"] == null)
-                return RedirectToAction("NoPermission", "Login");
+            Product prod = service.GetProduct(id);
 
-            ViewBag.Barcode = "BAR-" + prodID.ToString();
-            ViewBag.BarcodeText = prodID + " - " + prodName;
-            ViewBag.SKU = service.GetSKU(prodID);
-            ViewBag.ProductName = prodName;
-
-            return View();
+            return Json(prod, JsonRequestBehavior.AllowGet);
         }
 
         public ActionResult LoadProductsToScales()

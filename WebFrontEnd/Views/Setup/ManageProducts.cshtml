@@ -47,7 +47,7 @@
 
             <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content border-dark">
+                    <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="filterModalLabel">
                                 <i class="fas fa-filter me-2 text-secondary"></i><b>Filter Products</b>
@@ -228,10 +228,9 @@
 
                                                 @if (item.SoldIndividually)
                                                 {
-                                                    <a href="@Url.Action("GetProductBarcode", new { prodID = item.ProdID, prodName = item.EnglishName })"
-                                                       class="btn btn-sm btn-dark"
+                                                    <a href="#" data-bs-toggle="modal" data-bs-target="#barcodeModal" class="btn btn-sm btn-dark barcode-button"
                                                        title="Get Barcode"
-                                                       data-toggle="tooltip">
+                                                       data-prodid="@item.ProdID">
                                                         <i class="fas fa-barcode"></i>
                                                     </a>
                                                 }
@@ -243,6 +242,25 @@
                         }
                     }
                 </table>
+            </div>
+
+            <div class="modal fade" id="barcodeModal" tabindex="-1" aria-labelledby="barcodeModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="barcodeModal">
+                                <i class="fas fa-barcode me-2 text-dark"></i><b id="barcodeLabel"></b>
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body text-center">
+                            <h4>Barcode</h4>
+                            <p id="barcode" class="barcode"></p>
+                            <h4>SKU</h4>
+                            <p id="sku"></p>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             @if (TempData["Error"] == null && (Model == null || !Model.Products.Any()))
@@ -385,4 +403,60 @@
     if (maxPrice.value == 0) {
         maxPrice.value = "";
     }
+
+    document.querySelectorAll('.barcode-button').forEach((btn, i) => {
+        btn.addEventListener('click', (evt) => {
+            let prodID = btn.getAttribute('data-prodid');
+
+            const prodPromise = fetch(`/Setup/GetProductInfo?id=${prodID}`).then(res => res.json())
+                .then(data => {
+                    let prod = data;
+                    console.log(prod);
+
+                    createBarcode(prod);
+                })
+                .catch(() => {
+                    console.log("An error occurred while fetching the product info.");
+                });
+        });
+    });
+
+    document.querySelectorAll('.edit-button').forEach((btn, i) => {
+        btn.addEventListener('click', (evt) => {
+            let prodID = btn.getAttribute('data-prodid');
+
+            const prodPromise = fetch(`/Setup/GetProductInfo?id=${prodID}`).then(res => res.json())
+                .then(data => {
+                    let prod = data;
+                    console.log(prod);
+
+                    fillEditFields(prod);
+                })
+                .catch(() => {
+                    console.log("An error occurred while fetching the product info.");
+                });
+        });
+    });
+
+    function createBarcode(prod) {
+        document.querySelector("#barcodeLabel").innerHTML = `Barcode Info for ${prod.EnglishName}`;
+
+        const barcodeText = document.querySelector("#barcode");
+        const skuText = document.querySelector("#sku");
+
+        barcodeText.innerHTML = `*BAR-${prod.ProdID}*`;
+
+        if (!!prod.SKU) {
+            skuText.classList.add("barcode");
+            skuText.innerHTML = prod.SKU
+        }
+        else {
+            skuText.classList.remove("barcode");
+            skuText.innerHTML = `${prod.EnglishName} does not have an SKU assigned.`
+        }
+    }
+
+    function fillEditFields(prod) {
+        console.log("In edit function for " + prod);
+    } 
 </script>
