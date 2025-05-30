@@ -24,11 +24,14 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        @Html.ActionLink("Springbrook", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })
+
+                        <a href="@Url.Action("Index", "Home")" alt="Springbrook Farms">
+                            <img src="~/Content/Images/springbrook logo.png" width="200px" style="margin-right: 20px;"/>
+                        </a>
 
                         @if ((int)Session["Access"] != 0)
                         {
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown" style="margin: auto 0;">
                                 <a class="nav-link dropdown-toggle" href="#" role="button"
                                    data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="fa-solid fa-box"></i> Products
@@ -52,7 +55,7 @@
                                 </ul>
                             </li>
 
-                            <li class="nav-item dropdown">
+                            <li class="nav-item dropdown" style="margin: auto 0;">
                                 <a class="nav-link dropdown-toggle" href="#" role="button"
                                    data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="fas fa-people-group"></i> Customers
@@ -78,7 +81,7 @@
 
                             if ((int)Session["Access"] == 1)
                             {
-                                <li class="nav-item dropdown">
+                                <li class="nav-item dropdown" style="margin: auto 0;">
                                     <a class="nav-link dropdown-toggle" href="#" role="button"
                                        data-bs-toggle="dropdown" aria-expanded="false">
                                         <i class="fas fa-users-gear"></i> Accounts

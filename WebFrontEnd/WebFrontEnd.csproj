@@ -164,6 +164,7 @@
     <Content Include="Content\Images\advatek systems.jpg" />
     <Content Include="Content\Images\advatek systems.png" />
     <Content Include="Content\Images\advatek systemsw.png" />
+    <Content Include="Content\Images\springbrook logo.png" />
     <Content Include="Content\Images\springbrookProduction.png" />
     <Content Include="Content\Images\springbrookSetup.png" />
     <Content Include="Content\Site.css" />

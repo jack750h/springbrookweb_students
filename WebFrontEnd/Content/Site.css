@@ -5,7 +5,7 @@ html {
 }
 
 body {
-    background: #40729d;
+    background: #9d2222;
     font-family: "Nunito Sans", sans-serif;
     height: 100%;
     margin: 0;
@@ -129,20 +129,20 @@ h4 .card-title {
 }
 
 .sitecolor {
-    color: #40729d;
+    color: #9d2222;
 }
 
 input[type="checkbox"]:checked {
-    accent-color: #40729d;
+    accent-color: #9d2222;
 }
 
 .btn-sitecolor {
-    background-color: #40729d;
+    background-color: #9d2222;
     color: white;
 }
 
     .btn-sitecolor:hover {
-        background-color: #254a6b;
+        background-color: #d54f4f;
         color: white;
     }
 
@@ -152,10 +152,6 @@ input[type="checkbox"]:checked {
 
 .hidden {
     display: none;
-}
-
-.highlighted-row {
-    background-color: #8dbfea !important;
 }
 
 .barcode {
