@@ -26,7 +26,7 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         @Html.ActionLink("Springbrook", "Index", "Home", new { area = "" }, new { @class = "navbar-brand nav-link active" })
 
-                        @if ((int)Session["Access"] == 1)
+                        @if ((int)Session["Access"] != 0)
                         {
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button"
@@ -76,28 +76,31 @@
                                 </ul>
                             </li>
 
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button"
-                                   data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-users-gear"></i> Accounts
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li>
-                                        <a href="@Url.Action("ManageAccounts", "Login", new { area = "" })"
-                                           class="dropdown-item">
-                                            <i class="bi bi-list"></i> View Accounts
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="@Url.Action("CreateAccount", "Login", new { area = "" })"
-                                           class="dropdown-item">
-                                            <i class="bi bi-plus-circle"></i> Create New Account
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                        }
-                    </ul>
+                            if ((int)Session["Access"] == 1)
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button"
+                                       data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-users-gear"></i> Accounts
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a href="@Url.Action("ManageAccounts", "Login", new { area = "" })"
+                                               class="dropdown-item">
+                                                <i class="bi bi-list"></i> View Accounts
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="@Url.Action("CreateAccount", "Login", new { area = "" })"
+                                               class="dropdown-item">
+                                                <i class="bi bi-plus-circle"></i> Create New Account
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                }
+                            }
+                        </ul>
                 </div>
                 <div class="collapse navbar-collapse justify-content-end">
                     <a href="@Url.Action("Index", "Login")" class="btn btn-danger border-dark pull-right text-right justify-content-end" style="float:right;">

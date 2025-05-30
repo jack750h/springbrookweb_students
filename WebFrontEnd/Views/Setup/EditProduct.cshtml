@@ -4,18 +4,6 @@
     ViewBag.Title = "Edit Product";
 }
 
-<script type="text/javascript">
-    function lbsConverter(valNum) {
-        const convertedValue = valNum / 2.2046;
-        document.getElementById("outputGrams").value = convertedValue.toFixed(4);
-    }
-
-    function kgConverter(valNum) {
-        const convertedValue = valNum * 2.2046;
-        document.getElementById("outputPounds").value = convertedValue.toFixed(4);
-    }
-</script>
-
 <div class="card border-dark">
     <div class="card-body">
         <div>
@@ -139,7 +127,7 @@
         </div>
 
         <div class="form-group text-center my-2">
-            <button type="submit" class="btn btn-success">
+            <button type="submit" class="btn btn-sitecolor">
                 <i class="fas fa-save me-2"></i> Save
             </button>
         </div>
