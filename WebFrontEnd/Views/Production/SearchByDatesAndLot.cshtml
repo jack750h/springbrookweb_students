@@ -2,7 +2,7 @@
 @{
     ViewBag.Title = "Search Production";
 }
-<div class="card border-dark">
+<div class="card border">
     <div class="card-body">
         <div>
             <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
@@ -18,15 +18,15 @@
                 <div class="row mb-3 align-items-end">
                     <div class="col-md-3">
                         From:
-                        @Html.TextBox("start", null, new { @class = "form-control border-dark", @type = "date" })
+                        @Html.TextBox("start", null, new { @class = "form-control border", @type = "date" })
                     </div>
                     <div class="col-md-3">
                         To:
-                        @Html.TextBox("end", null, new { @class = "form-control border-dark", @type = "date" })
+                        @Html.TextBox("end", null, new { @class = "form-control border", @type = "date" })
                     </div>
                     <div class="col-md-3">
                         Lot Number:
-                        @Html.TextBox("lotNo", null, new { @class = "form-control border-dark", @placeholder = "Lot Number... (Optional)" })
+                        @Html.TextBox("lotNo", null, new { @class = "form-control border", @placeholder = "Lot Number... (Optional)" })
                     </div>
                     <div class="col-md-2 d-flex align-items-end">
                         <button type="submit" class="btn btn-primary w-100" style="height: 100%;">
