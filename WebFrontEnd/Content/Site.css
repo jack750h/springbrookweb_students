@@ -12,23 +12,6 @@ body {
     background-attachment: fixed;
 }
 
-/* Dropdown menu background */
-.dropdown-menu {
-    background-color: #343a40; /* same as navbar-dark bg-dark */
-}
-
-    /* Dropdown menu items text color */
-    .dropdown-menu .dropdown-item {
-        color: #fff;
-    }
-
-        /* Dropdown menu items hover/focus */
-        .dropdown-menu .dropdown-item:hover,
-        .dropdown-menu .dropdown-item:focus {
-            background-color: #495057;
-            color: #fff;
-        }
-
 .zoom {
     transition: transform .2s;
     margin: 0 auto;

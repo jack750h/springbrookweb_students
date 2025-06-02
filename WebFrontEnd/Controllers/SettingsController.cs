@@ -9,21 +9,21 @@ namespace WebFrontEnd.Controllers
 {
     public class SettingsController : Controller
     {
-        public ActionResult Index()
+        public ActionResult EditTheme()
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
+            string themeColor = Session["ThemeColor"] != null ? Session["ThemeColor"].ToString() : "#9d2222";
+            ViewBag.ThemeColor = themeColor;
             return View();
         }
 
         [HttpPost]
-        public ActionResult SaveTheme(string colorHex)
+        public ActionResult EditTheme(string colorHex)
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
-
-            Session["ThemeColor"] = colorHex;
 
             string textColor = "#FFFFFF";
 
@@ -34,9 +34,10 @@ namespace WebFrontEnd.Controllers
                 textColor = "#000000";
             }
 
+            Session["ThemeColor"] = colorHex;
             Session["TextColor"] = textColor;
 
-            return RedirectToAction("Index");
+            return RedirectToAction("EditTheme","Settings");
         }
     }
 
