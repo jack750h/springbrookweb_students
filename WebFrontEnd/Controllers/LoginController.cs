@@ -26,6 +26,7 @@ namespace WebFrontEnd.Controllers
                 Session["UserID"] = null;
                 Session["Access"] = null;
                 Session["LastLoggedIn"] = null;
+                Session["ThemeColor"] = null;
 
                 return View();
             }

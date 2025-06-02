@@ -8,16 +8,18 @@ namespace WebFrontEnd.Controllers
 {
     public class SettingsController : Controller
     {
-        public ActionResult Index()
+        public ActionResult EditTheme()
         {
+            string themeColor = Session["ThemeColor"] != null ? Session["ThemeColor"].ToString() : "#9d2222";
+            ViewBag.ThemeColor = themeColor;
             return View();
         }
 
         [HttpPost]
-        public ActionResult SaveTheme(string colorHex)
+        public ActionResult EditTheme(string colorHex)
         {
             Session["ThemeColor"] = colorHex;
-            return RedirectToAction("Index");
+            return RedirectToAction("EditTheme","Settings");
         }
     }
 
