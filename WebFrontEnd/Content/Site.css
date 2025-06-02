@@ -95,8 +95,8 @@ footer p {
 
 .pagination .page-item.active .page-link {
     color: #fff !important;
-    background-color: #9d4440 !important;
-    border-color: #9d4440 !important;
+    background-color: #9d4440;
+    border-color: #9d4440;
 }
 
 .pagination .page-link:focus, .pagination .page-link:hover {

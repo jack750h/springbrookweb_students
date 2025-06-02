@@ -2,13 +2,31 @@
     ViewBag.Title = "Settings";
 }
 
-<h2>Choose a Theme Color</h2>
+<div class="card border-dark">
+    <div class="card-body">
+        <div>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
+                <i class="fas fa-arrow-left me-2"></i> Go Back
+            </a>
+        </div>
 
-<form method="post" action="@Url.Action("SaveTheme", "Settings")">
-    <div class="form-group">
-        <label for="colorPicker">Pick a color:</label>
-        <input type="color" id="colorPicker" name="colorHex" class="form-control" style="width: 150px;" />
+        <h1 class="text-center my-2">Settings</h1>
+
+        <hr />
+        <h2 class="text-center my-2">Theme Color</h2>
+
+        <div class="d-flex justify-content-center align-items-center">
+            <form method="post" action="@Url.Action("SaveTheme", "Settings")">
+                <div class="form-group">
+                    <label for="colorPicker">Pick a color:</label>
+                    <input type="color" id="colorPicker" name="colorHex" class="form-control mx-auto" style="width: 150px;" />
+                </div>
+                <br />
+                <div style="width: 80%;" class="mx-auto">
+                    <button type="submit" class="btn btn-sitecolor">Save Theme</button>
+                </div>
+            </form>
+        </div>
+
     </div>
-    <br />
-    <button type="submit" class="btn btn-primary">Save Theme</button>
-</form>
+</div>
