@@ -15,8 +15,6 @@
 
         @using (Html.BeginForm())
         {
-            @using (Html.BeginForm())
-            {
                 @Html.AntiForgeryToken()
                 @Html.HiddenFor(model => model.UserID)
                 @Html.HiddenFor(model => model.Username)
