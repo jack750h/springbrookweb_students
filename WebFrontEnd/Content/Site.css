@@ -87,24 +87,6 @@ footer p {
     margin-right: 8px;
 }
 
-.pagination .page-link {
-    color: black !important;
-    background-color: #fff !important;
-    border: 1px solid #e6e2de;
-}
-
-.pagination .page-item.active .page-link {
-    color: #fff !important;
-    background-color: #9d4440;
-    border-color: #9d4440;
-}
-
-.pagination .page-link:focus, .pagination .page-link:hover {
-    color: #254a6b !important;
-    background-color: #e9ecef !important;
-    border-color: #e6e2de;
-}
-
 .assisstive-text {
     color: #808080;
     font-size: 0.9em;
@@ -131,19 +113,15 @@ h4 .card-title {
     color: #9d2222;
 }
 
-input[type="checkbox"]:checked {
-    accent-color: #9d2222;
-}
-
 .btn-sitecolor {
     background-color: #9d2222;
     color: white;
 }
 
-    .btn-sitecolor:hover {
-        background-color: #d54f4f;
-        color: white;
-    }
+.btn-sitecolor:hover {
+    background-color: #d54f4f;
+    color: white;
+}
 
 .card-title {
     font-weight: bold;

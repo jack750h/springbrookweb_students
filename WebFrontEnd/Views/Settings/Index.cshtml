@@ -2,7 +2,8 @@
     ViewBag.Title = "Settings";
 }
 
-<div class="card border-dark">
+<div class="card 
+     ">
     <div class="card-body">
         <div>
             <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
@@ -13,13 +14,12 @@
         <h1 class="text-center my-2">Settings</h1>
 
         <hr />
-        <h2 class="text-center my-2">Theme Color</h2>
+        <h3 class="text-center my-2">Theme Color</h3>
 
         <div class="d-flex justify-content-center align-items-center">
             <form method="post" action="@Url.Action("SaveTheme", "Settings")">
                 <div class="form-group">
-                    <label for="colorPicker">Pick a color:</label>
-                    <input type="color" id="colorPicker" name="colorHex" class="form-control mx-auto" style="width: 150px;" />
+                    <input type="color" id="colorPicker" name="colorHex" class="form-control mx-auto" style="width: 150px;" value=@(Session["ThemeColor"] != null ? Session["ThemeColor"] : "#9d2222") />
                 </div>
                 <br />
                 <div style="width: 80%;" class="mx-auto">

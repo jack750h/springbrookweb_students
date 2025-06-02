@@ -41,149 +41,155 @@
 
     .pagination .page-item.active .page-link {
         color: var(--text-color);
-        background-color: @((string)Session["TextColor"] == "#000000" ? "white" : "black") !important;
-        border-color: var(--theme-color) !important;
+        background-color: var(--theme-color) !important;
+        border: 2px solid var(--text-color);
     }
 
     .pagination .page-link {
-        color: black !important;
-        background-color: #fff !important;
+        color: black;
+        background-color: #fff;
         border: 1px solid #e6e2de;
     }
 
     .pagination .page-link:focus, .pagination .page-link:hover {
-        color: #254a6b !important;
-        background-color: #e9ecef !important;
+        color: #254a6b;
+        background-color: #e9ecef;
         border-color: #e6e2de;
+    }
+
+    input[type="checkbox"]:checked {
+        accent-color: var(--theme-color);
     }
     </style>
 
 </head>
 <body>
-        <nav class="navbar navbar-expand-lg bg-body">
-            <div class="container-fluid">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-                        <span class="card" style="margin-right: 20px; background-color: white;">
-                            <a href="@Url.Action("Index", "Home")" alt="Springbrook Farms">
-                                <img src="~/Content/Images/springbrook logo.png" width="200px" />
+                    <span class="card" style="margin-right: 20px; background-color: white;">
+                        <a href="@Url.Action("Index", "Home")" alt="Springbrook Farms">
+                            <img src="~/Content/Images/springbrook logo.png" width="200px" />
+                        </a>
+                    </span>
+
+                    @if (Session["Access"] != null && (int)Session["Access"] != 0)
+                    {
+                        <li class="nav-item dropdown" style="margin: auto 0;">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-box"></i> Products
                             </a>
-                        </span>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="@Url.Action("ManageProducts", "Setup", new { area = "" })"
+                                       class="dropdown-item">
+                                        <i class="bi bi-list"></i> View Products
+                                    </a>
+                                </li>
+                                @if ((int)Session["Access"] != 3)
+                                {
+                                    <li>
+                                        <a href="@Url.Action("AddProduct", "Setup", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-plus-circle"></i> Create New Product
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
 
-                        @if (Session["Access"] != null && (int)Session["Access"] != 0)
+                        <li class="nav-item dropdown" style="margin: auto 0;">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-people-group"></i> Customers
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="@Url.Action("ManageCustomers", "Setup", new { area = "" })"
+                                       class="dropdown-item">
+                                        <i class="bi bi-list"></i> View Customers
+                                    </a>
+                                </li>
+                                @if ((int)Session["Access"] != 3)
+                                {
+                                    <li>
+                                        <a href="@Url.Action("AddCustomer", "Setup", new { area = "" })"
+                                           class="dropdown-item">
+                                            <i class="bi bi-plus-circle"></i> Create New Customer
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+
+                        if (Session["Access"] != null && (int)Session["Access"] == 1)
                         {
                             <li class="nav-item dropdown" style="margin: auto 0;">
                                 <a class="nav-link dropdown-toggle" href="#" role="button"
                                    data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fa-solid fa-box"></i> Products
+                                    <i class="fas fa-users-gear"></i> Accounts
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li>
-                                        <a href="@Url.Action("ManageProducts", "Setup", new { area = "" })"
+                                        <a href="@Url.Action("ManageAccounts", "Login", new { area = "" })"
                                            class="dropdown-item">
-                                            <i class="bi bi-list"></i> View Products
+                                            <i class="bi bi-list"></i> View Accounts
                                         </a>
                                     </li>
-                                    @if ((int)Session["Access"] != 3)
-                                    {
-                                        <li>
-                                            <a href="@Url.Action("AddProduct", "Setup", new { area = "" })"
-                                               class="dropdown-item">
-                                                <i class="bi bi-plus-circle"></i> Create New Product
-                                            </a>
-                                        </li>
-                                    }
-                                </ul>
-                            </li>
-
-                            <li class="nav-item dropdown" style="margin: auto 0;">
-                                <a class="nav-link dropdown-toggle" href="#" role="button"
-                                   data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-people-group"></i> Customers
-                                </a>
-                                <ul class="dropdown-menu">
                                     <li>
-                                        <a href="@Url.Action("ManageCustomers", "Setup", new { area = "" })"
+                                        <a href="@Url.Action("CreateAccount", "Login", new { area = "" })"
                                            class="dropdown-item">
-                                            <i class="bi bi-list"></i> View Customers
-                                        </a>
-                                    </li>
-                                    @if ((int)Session["Access"] != 3)
-                                    {
-                                        <li>
-                                            <a href="@Url.Action("AddCustomer", "Setup", new { area = "" })"
-                                               class="dropdown-item">
-                                                <i class="bi bi-plus-circle"></i> Create New Customer
-                                            </a>
-                                        </li>
-                                    }
-                                </ul>
-                            </li>
-
-                            if (Session["Access"] != null && (int)Session["Access"] == 1)
-                            {
-                                <li class="nav-item dropdown" style="margin: auto 0;">
-                                    <a class="nav-link dropdown-toggle" href="#" role="button"
-                                       data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="fas fa-users-gear"></i> Accounts
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <a href="@Url.Action("ManageAccounts", "Login", new { area = "" })"
-                                               class="dropdown-item">
-                                                <i class="bi bi-list"></i> View Accounts
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="@Url.Action("CreateAccount", "Login", new { area = "" })"
-                                               class="dropdown-item">
-                                                <i class="bi bi-plus-circle"></i> Create New Account
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </li>
-                            }
-                            <li class="nav-item dropdown" style="margin: auto 0;">
-                                <a class="nav-link dropdown-toggle" href="#" role="button"
-                                   data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-gear"></i> Settings
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li>
-                                        <a href="@Url.Action("Index", "Settings", new { area = "" })"
-                                           class="dropdown-item">
-                                            <i class="bi bi-palette"></i> Change Theme
+                                            <i class="bi bi-plus-circle"></i> Create New Account
                                         </a>
                                     </li>
                                 </ul>
                             </li>
                         }
-                    </ul>
-                </div>
-                @if (Session["Access"] != null)
-                {
-                    <div class="collapse navbar-collapse justify-content-end">
-                        <a href="@Url.Action("Index", "Login")" class="btn btn-danger border-dark pull-right text-right justify-content-end" style="float:right;">
-                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                            <span>
-                                Logout
-                            </span>
-                        </a>
-                    </div>
-                }
+                        <li class="nav-item dropdown" style="margin: auto 0;">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-gear"></i> Settings
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="@Url.Action("Index", "Settings", new { area = "" })"
+                                       class="dropdown-item">
+                                        <i class="bi bi-palette"></i> Change Theme
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
             </div>
-        </nav>
+            @if (Session["Access"] != null)
+            {
+                <div class="collapse navbar-collapse justify-content-end">
+                    <a href="@Url.Action("Index", "Login")" class="btn btn-danger 
+                       
+                       pull-right text-right justify-content-end" style="float:right;">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>
+                            Logout
+                        </span>
+                    </a>
+                </div>
+            }
+        </div>
+    </nav>
 
     <div class="container body-content">
         <br />
         @RenderBody()
         <hr />
         <footer style="text-align:center;">
-            <p>&copy; @DateTime.Now.Year - Advatek Systems | Dieppe</p>
+            <p style="color: var(--text-color)">&copy; @DateTime.Now.Year - Advatek Systems | Dieppe</p>
         </footer>
     </div>
 
