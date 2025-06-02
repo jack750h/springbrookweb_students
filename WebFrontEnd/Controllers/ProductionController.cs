@@ -104,7 +104,7 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult AddRemoveProduct(int prodID, int amt, string addOrRemove, string searchString = null)
+        public ActionResult AddRemoveProduct(int prodID = 0, int amt = 0, string addOrRemove = null, string searchString = null)
         {
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");

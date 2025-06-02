@@ -3,7 +3,7 @@
 @{
     ViewBag.Title = "Production";
 }
-<div class="card border-dark">
+<div class="card border">
     <div class="card-body">
         <div>
             <a href="@Url.Action("Index", "Home")" class="btn btn-secondary" style="display:inline-flex; align-items:center;">
@@ -18,7 +18,7 @@
             <div class="container mt-4">
                 <div class="row">
                     <div class="col">
-                        @Html.TextBox("searchString", null, new { @class = "form-control border-dark", @placeholder = "Search by Product Name" })
+                        @Html.TextBox("searchString", null, new { @class = "form-control border", @placeholder = "Search by Product Name" })
                     </div>
                     @*<div class="col-md-2">
                             <input type="submit" class="btn btn-secondary btn-block btn-full-width" value="Search" />

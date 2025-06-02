@@ -85,17 +85,25 @@
         }
 
     .pagination .page-link {
-        color: black !important;
-        background-color: #ffff !important;
+        color: black;
+        background-color: #fff;
         border: 1px solid #e6e2de;
     }
 
     .pagination .page-link:focus, .pagination .page-link:hover {
-        color: #254a6b !important;
-        background-color: #e9ecef !important;
+        color: #254a6b;
+        background-color: #e9ecef;
         border-color: #e6e2de;
     }
+
+    input[type="checkbox"]:checked {
+        accent-color: var(--theme-color);
+    }
     </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
 
 </head>
 <body>
@@ -140,29 +148,29 @@
                                 </ul>
                             </li>
 
-                            <li class="nav-item dropdown" style="margin: auto 0;">
-                                <a class="nav-link dropdown-toggle" href="#" role="button"
-                                   data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="fas fa-people-group"></i> Customers
-                                </a>
-                                <ul class="dropdown-menu">
+                        <li class="nav-item dropdown" style="margin: auto 0;">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-people-group"></i> Customers
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a href="@Url.Action("ManageCustomers", "Setup", new { area = "" })"
+                                       class="dropdown-item">
+                                        <i class="bi bi-list"></i> View Customers
+                                    </a>
+                                </li>
+                                @if ((int)Session["Access"] != 3)
+                                {
                                     <li>
-                                        <a href="@Url.Action("ManageCustomers", "Setup", new { area = "" })"
+                                        <a href="@Url.Action("AddCustomer", "Setup", new { area = "" })"
                                            class="dropdown-item">
-                                            <i class="bi bi-list"></i> View Customers
+                                            <i class="bi bi-plus-circle"></i> Create New Customer
                                         </a>
                                     </li>
-                                    @if ((int)Session["Access"] != 3)
-                                    {
-                                        <li>
-                                            <a href="@Url.Action("AddCustomer", "Setup", new { area = "" })"
-                                               class="dropdown-item">
-                                                <i class="bi bi-plus-circle"></i> Create New Customer
-                                            </a>
-                                        </li>
-                                    }
-                                </ul>
-                            </li>
+                                }
+                            </ul>
+                        </li>
 
                             @if (Session["Access"] != null && (int)Session["Access"] == 1)
                             {

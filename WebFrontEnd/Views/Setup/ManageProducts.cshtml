@@ -1,4 +1,4 @@
-﻿@model WebFrontEnd.Models.ProductFilterViewModel
+@model WebFrontEnd.Models.ProductFilterViewModel
 
 @{
     ViewBag.Title = "Manage Products";
@@ -37,8 +37,8 @@
                 @if ((int)Session["Access"] != 3)
                 {
                     <div class="position-relative">
-                        <a href="@Url.Action("AddProduct", "Setup")" class="btn btn-sitecolor" style="display:inline-flex; align-items:center;">
-                            <i class="fas fa-plus me-2"></i> <b>New</b>
+                        <a href="@Url.Action("AddProduct", "Setup")" class="btn btn-sitecolor">
+                            <i class="fas fa-plus"></i> New
                         </a>
                     </div>
                 }
@@ -48,6 +48,79 @@
                     </a>
                 </div>
             </div>
+
+            @*<div class="modal fade" id="newProductModal" tabindex="-1" aria-labelledby="newProductModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="filterModalLabel">
+                                <i class="fas fa-plus me-2 text-success"></i><b>New Product</b>
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form action="" method="get" id="searchForm">
+                                <div class="row mt-1" style="margin: 0 auto;">
+                                    <div class="col">
+                                        <label>English Name</label>
+                                        <input type="text" class="form-control" />
+                                        <span class="button-tip text-danger" style="font-size: 0.875rem; top: 100%; left: 0;">
+                                            Testing error styles.
+                                        </span>
+                                    </div>
+                                    <div class="col">
+                                        <label>French Name</label>
+                                        <input type="text" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="row mt-1" style="margin: 0 auto;">
+                                    <div class="col">
+                                        <label>Product Code</label>
+                                        <input type="text" class="form-control" />
+                                    </div>
+                                    <div class="col">
+                                        <label>HST</label>
+                                        <input type="number" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="row mt-1" style="margin: 0 auto;">
+                                    <div class="col">
+                                        <label>Unit Price</label>
+                                        <input type="number" class="form-control" />
+                                    </div>
+                                    <div class="col">
+                                        <label>Best Before (in Days)</label>
+                                        <input type="number" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="row mt-1" style="margin: 0 auto;">
+                                    <div class="col">
+                                        <label>Price (per kg)</label>
+                                        <input type="number" class="form-control" />
+                                    </div>
+                                    <div class="col">
+                                        <label>Price (per lb)</label>
+                                        <input type="number" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div style="padding: 1em;">
+                                    <input type="checkbox" class="custom-checkbox-lg" /> Sold Separately?
+                                </div>
+
+
+                                <div class="row">
+                                    <div class="d-flex justify-content-center" style="margin: 0 auto;">
+                                        <button type="submit" class="btn btn-success" style="margin: 8px;">
+                                            <i class="fas fa-plus"></i> Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
 
             <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
@@ -117,7 +190,7 @@
                 </div>
             }
 
-        <div class="card border-dark table-responsive">
+        <div class="card border table-responsive">
             <table class="table table-striped text-center">
                 <thead class="bg-black text-white">
                     <tr class="align-middle">
@@ -350,7 +423,7 @@
                             </li>
                             if (startPage > 2)
                             {
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
                             }
                         }
                         @for (int i = startPage; i <= endPage; i++)
@@ -363,7 +436,7 @@
                         {
                             if (endPage < totalPages - 1)
                             {
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
                             }
                             <li class="page-item">
                                 <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = totalPages, pageSize = pageSize })">@totalPages</a>
