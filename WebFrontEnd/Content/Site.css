@@ -12,6 +12,16 @@ body {
     background-attachment: fixed;
 }
 
+.custom-user-dropdown {
+    margin-left: 0;
+}
+
+    .custom-user-dropdown .dropdown-menu {
+        position: absolute;
+        left: -2rem !important;
+        right: auto !important;
+    }
+
 .zoom {
     transition: transform .2s;
     margin: 0 auto;

@@ -21,13 +21,13 @@
         <div class="row">
             <div class="form-group col-md-6 my-2">
                 @Html.LabelFor(model => model.EnglishName, htmlAttributes: new { @class = "control-label" })
-                @Html.TextBoxFor(model => model.EnglishName, new { @class = "form-control border" })
+                @Html.TextBoxFor(model => model.EnglishName, new { @class = "form-control border-dark" })
                 @Html.ValidationMessageFor(model => model.EnglishName, "", new { @class = "text-danger" })
             </div>
 
             <div class="form-group col-md-6 my-2">
                 @Html.LabelFor(model => model.FrenchName, htmlAttributes: new { @class = "control-label" })
-                @Html.TextBoxFor(model => model.FrenchName, new { @class = "form-control border" })
+                @Html.TextBoxFor(model => model.FrenchName, new { @class = "form-control border-dark" })
                 @Html.ValidationMessageFor(model => model.FrenchName, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -35,13 +35,13 @@
         <div class="row">
             <div class="form-group col-md-6 my-2">
                 @Html.LabelFor(model => model.Code, htmlAttributes: new { @class = "control-label" })
-                @Html.TextBoxFor(model => model.Code, new { @class = "form-control border" })
+                @Html.TextBoxFor(model => model.Code, new { @class = "form-control border-dark" })
                 @Html.ValidationMessageFor(model => model.Code, "", new { @class = "text-danger" })
             </div>
 
             <div class="form-group col-md-6 my-2">
                 @Html.LabelFor(model => model.HST, htmlAttributes: new { @class = "control-label" })
-                @Html.TextBoxFor(model => model.HST, new { @class = "form-control border", type = "number", step = "0.01" })
+                @Html.TextBoxFor(model => model.HST, new { @class = "form-control border-dark", type = "number", step = "0.01" })
                 <span class="small mt-1 d-block">
                     <i class="fas fa-info-circle me-1"></i> Ex: 15.00 for 15%.
                 </span>
@@ -52,13 +52,13 @@
         <div class="row">
             <div class="form-group col-md-6 my-2">
                 @Html.LabelFor(model => model.UnitPrice, htmlAttributes: new { @class = "control-label" })
-                @Html.TextBoxFor(model => model.UnitPrice, new { @class = "form-control border", type = "number", step = "0.01" })
+                @Html.TextBoxFor(model => model.UnitPrice, new { @class = "form-control border-dark", type = "number", step = "0.01" })
                 @Html.ValidationMessageFor(model => model.UnitPrice, "", new { @class = "text-danger" })
             </div>
 
             <div class="form-group col-md-6 my-2">
                 @Html.LabelFor(model => model.BestBeforeDateDays, htmlAttributes: new { @class = "control-label" })
-                @Html.TextBoxFor(model => model.BestBeforeDateDays, new { @class = "form-control border", type = "number" })
+                @Html.TextBoxFor(model => model.BestBeforeDateDays, new { @class = "form-control border-dark", type = "number" })
                 @Html.ValidationMessageFor(model => model.BestBeforeDateDays, "", new { @class = "text-danger" })
             </div>
         </div>
@@ -69,7 +69,7 @@
                 @Html.LabelFor(model => model.PricePerKg, htmlAttributes: new { @class = "control-label col" })
                 @Html.TextBoxFor(model => model.PricePerKg, new
            {
-               @class = "form-control border",
+               @class = "form-control border-dark",
                id = "outputPounds",
                placeholder = "Kilograms",
                type = "number",
