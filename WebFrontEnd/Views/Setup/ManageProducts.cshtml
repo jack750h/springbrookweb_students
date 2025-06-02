@@ -195,6 +195,8 @@
                 <thead class="bg-black text-white">
                     <tr class="align-middle">
                         <th>
+                        </th>
+                        <th>
                             @Html.DisplayNameFor(model => model.DisplayProduct.ProdID)
                         </th>
                         <th>
@@ -227,8 +229,6 @@
                         <th>
                             @Html.DisplayNameFor(model => model.DisplayProduct.Enabled)
                         </th>
-                        <th>
-                        </th>
                     </tr>
                 </thead>
 
@@ -240,6 +240,46 @@
                             @foreach (var item in Model.Products)
                             {
                                 <tr>
+                                    <td>
+                                        <div class="d-flex flex-row gap-1">
+                                            @if ((int)Session["Access"] != 3)
+                                            {
+                                                if (item.Enabled)
+                                                {
+                                                    <a href="@Url.Action("EnableDisableProduct", new { prodID = item.ProdID, value = false })"
+                                                       class="btn btn-sm btn-danger"
+                                                       title="Disable"
+                                                       data-toggle="tooltip">
+                                                        <i class="fas fa-ban"></i>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a href="@Url.Action("EnableDisableProduct", new { prodID = item.ProdID, value = true })"
+                                                       class="btn btn-sm btn-success"
+                                                       title="Enable"
+                                                       data-toggle="tooltip">
+                                                        <i class="fas fa-check"></i>
+                                                    </a>
+                                                }
+
+                                                <a href="@Url.Action("EditProduct", new { prodID = item.ProdID })"
+                                                   class="btn btn-sm btn-warning"
+                                                   title="Edit"
+                                                   data-toggle="tooltip">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                            }
+                                            @if (item.SoldIndividually)
+                                            {
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#barcodeModal" class="btn btn-sm btn-dark barcode-button"
+                                                   title="Get Barcode"
+                                                   data-prodid="@item.ProdID">
+                                                    <i class="fas fa-barcode"></i>
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.ProdID)
                                     </td>
@@ -286,46 +326,6 @@
                                         {
                                             <i class="fas fa-times fa-lg text-danger" title="No"></i>
                                         }
-                                    </td>
-                                    <td>
-                                        <div class="d-flex flex-row gap-1">
-                                            @if ((int)Session["Access"] != 3)
-                                            {
-                                                if (item.Enabled)
-                                                {
-                                                    <a href="@Url.Action("EnableDisableProduct", new { prodID = item.ProdID, value = false })"
-                                                       class="btn btn-sm btn-danger"
-                                                       title="Disable"
-                                                       data-toggle="tooltip">
-                                                        <i class="fas fa-ban"></i>
-                                                    </a>
-                                                }
-                                                else
-                                                {
-                                                    <a href="@Url.Action("EnableDisableProduct", new { prodID = item.ProdID, value = true })"
-                                                       class="btn btn-sm btn-success"
-                                                       title="Enable"
-                                                       data-toggle="tooltip">
-                                                        <i class="fas fa-check"></i>
-                                                    </a>
-                                                }
-
-                                                <a href="@Url.Action("EditProduct", new { prodID = item.ProdID })"
-                                                   class="btn btn-sm btn-warning"
-                                                   title="Edit"
-                                                   data-toggle="tooltip">
-                                                    <i class="fas fa-edit"></i>
-                                                </a>
-                                            }
-                                            @if (item.SoldIndividually)
-                                            {
-                                                <a href="#" data-bs-toggle="modal" data-bs-target="#barcodeModal" class="btn btn-sm btn-dark barcode-button"
-                                                   title="Get Barcode"
-                                                   data-prodid="@item.ProdID">
-                                                    <i class="fas fa-barcode"></i>
-                                                </a>
-                                            }
-                                        </div>
                                     </td>
                                 </tr>
                             }
