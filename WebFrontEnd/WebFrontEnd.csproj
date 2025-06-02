@@ -162,9 +162,8 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
-    <Content Include="Content\Images\advatek systems.jpg" />
-    <Content Include="Content\Images\advatek systems.png" />
-    <Content Include="Content\Images\advatek systemsw.png" />
+    <Content Include="Content\Images\advatek dark.png" />
+    <Content Include="Content\Images\advatek light.png" />
     <Content Include="Content\Images\springbrook logo.png" />
     <Content Include="Content\Images\springbrookProduction.png" />
     <Content Include="Content\Images\springbrookSetup.png" />
