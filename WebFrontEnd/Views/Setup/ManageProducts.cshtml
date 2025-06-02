@@ -37,7 +37,7 @@
                 @if ((int)Session["Access"] != 3)
                 {
                     <div class="position-relative">
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#newProductModal" class="btn btn-success">
+                        <a href="@Url.Action("AddProduct", "Setup")" class="btn btn-success">
                             <i class="fas fa-plus"></i> New
                         </a>
                     </div>
@@ -49,7 +49,7 @@
                 </div>
             </div>
 
-            <div class="modal fade" id="newProductModal" tabindex="-1" aria-labelledby="newProductModalLabel" aria-hidden="true">
+            @*<div class="modal fade" id="newProductModal" tabindex="-1" aria-labelledby="newProductModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -120,7 +120,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div>*@
 
             <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
@@ -436,7 +436,7 @@
                         {
                             if (endPage < totalPages - 1)
                             {
-                                <li class="page-item disabled"><span class="page-link">…</span></li>
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
                             }
                             <li class="page-item">
                                 <a class="page-link" href="@Url.Action("ManageProducts", new { nameQuery = nameQuery, skuQuery = skuQuery, prodCodeQuery = prodCodeQuery, minUnitPriceQuery = minUnitPriceQuery, maxUnitPriceQuery = maxUnitPriceQuery, showOnlyEnabled = showOnlyEnabledQuery, page = totalPages, pageSize = pageSize })">@totalPages</a>
