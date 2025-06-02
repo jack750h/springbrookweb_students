@@ -5,7 +5,6 @@ html {
 }
 
 body {
-    background: #40729d;
     font-family: "Nunito Sans", sans-serif;
     height: 100%;
     margin: 0;
@@ -88,24 +87,6 @@ footer p {
     margin-right: 8px;
 }
 
-.pagination .page-link {
-    color: black !important;
-    background-color: #fff !important;
-    border: 1px solid #dee2e6;
-}
-
-.pagination .page-item.active .page-link {
-    color: #fff !important;
-    background-color: #40729d !important;
-    border-color: #40729d !important;
-}
-
-.pagination .page-link:focus, .pagination .page-link:hover {
-    color: #254a6b !important;
-    background-color: #e9ecef !important;
-    border-color: #dee2e6;
-}
-
 .assisstive-text {
     color: #808080;
     font-size: 0.9em;
@@ -129,22 +110,18 @@ h4 .card-title {
 }
 
 .sitecolor {
-    color: #40729d;
-}
-
-input[type="checkbox"]:checked {
-    accent-color: #40729d;
+    color: #9d2222;
 }
 
 .btn-sitecolor {
-    background-color: #40729d;
+    background-color: #9d2222;
     color: white;
 }
 
-    .btn-sitecolor:hover {
-        background-color: #254a6b;
-        color: white;
-    }
+.btn-sitecolor:hover {
+    background-color: #d54f4f;
+    color: white;
+}
 
 .card-title {
     font-weight: bold;
@@ -152,13 +129,4 @@ input[type="checkbox"]:checked {
 
 .hidden {
     display: none;
-}
-
-.highlighted-row {
-    background-color: #8dbfea !important;
-}
-
-.barcode {
-    font-family: 'Libre Barcode 39';
-    font-size: 4em;
 }
