@@ -322,12 +322,25 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult EnableDisableProduct(int prodID, bool value)
         {
+            try { 
+
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
             service.EnableDisableProduct(prodID, value);
+            TempData["Success"] = "Product " + (value? "enabled " : "disabled ")  +  "successfully.";
 
             return RedirectToAction("ManageProducts");
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "There was a problem " + (value? "enabling " : "disabling ")  + 
+                    "the product, please screenshot this entire page and submit a ticket at: " +
+                    "https://advateksupport.azurewebsites.net/Home";
+                Console.Write(ex.ToString());
+
+                return RedirectToAction("ManageProducts");
+            }
         }
 
         [HttpGet]
