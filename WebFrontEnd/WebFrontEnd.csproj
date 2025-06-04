@@ -164,6 +164,7 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Images\advatek dark.png" />
     <Content Include="Content\Images\advatek light.png" />
+    <Content Include="Content\Images\favicon.ico" />
     <Content Include="Content\Images\springbrook logo.png" />
     <Content Include="Content\Images\springbrookProduction.png" />
     <Content Include="Content\Images\springbrookSetup.png" />

@@ -105,6 +105,10 @@ namespace Service
 
             foreach (ValidationResult e in results)
             {
+                if (string.IsNullOrEmpty(customer.CustEmail) && 
+                    e.MemberNames.Contains(nameof(Customer.CustEmail)))
+                    continue;
+
                 customer.AddError(new ValidationError(e.ErrorMessage, ErrorType.Model));
             }
 

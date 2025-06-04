@@ -30,11 +30,11 @@ namespace Model
         public string FullName { get; set; }
 
         [Display(Name = "Email Address")]
-        [Required(ErrorMessage = "Please enter the Customer Email")]
+        [Required(ErrorMessage = "Please enter the Account Email.")]
         [EmailAddress(ErrorMessage = "Please enter a valid email address.")]
         public string EmailAddress { get; set; }
 
-        [Required(ErrorMessage = "Please enter the Password")]
+        [Required(ErrorMessage = "Please enter the Password.")]
         public string Password { get; set; }
 
         [Display(Name = "Confirm Password")]

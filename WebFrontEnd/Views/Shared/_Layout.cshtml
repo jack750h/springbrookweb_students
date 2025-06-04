@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Springbrook - @ViewBag.Title</title>
+    <link rel="icon" type="image/x-icon" href="~/Content/Images/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&display=swap" rel="stylesheet">
@@ -216,6 +217,13 @@ background-color: @((string)Session["ThemeColor"] == "#ffffff" ? "black" :
                         }
                     </ul>
                     <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="https://springbrookfarms.ca/" 
+                               target="_blank" rel="noopener noreferrer" 
+                               title="Visit Spring Brook Farms website">
+                                <i class="fas fa-up-right-from-square"></i> Visit Website
+                            </a>
+                        </li>
                         <li class="nav-item dropdown custom-user-dropdown" style="margin: auto 0;">
                             <a class="nav-link dropdown-toggle" href="#" role="button"
                                data-bs-toggle="dropdown" aria-expanded="false">
@@ -253,7 +261,7 @@ background-color: @((string)Session["ThemeColor"] == "#ffffff" ? "black" :
                     <p style="color: var(--theme-color); margin: 0 auto;">
                         <b>
                             &copy; @DateTime.Now.Year -
-                            <a href="https://www.advateksystems.ca/ target="_blank"">
+                            <a href="https://www.advateksystems.ca/" target="_blank" rel="noopener noreferrer">
                                 @if (Session["TextColor"] != null && (string)Session["TextColor"] == "#000000")
                                 {
                                     <img src="~/Content/Images/advatek light.png" width="150" />
