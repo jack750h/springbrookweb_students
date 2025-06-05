@@ -38,21 +38,25 @@ namespace Model
         [Display(Name = "Unit Price")]
         [Required(ErrorMessage = "Please enter the Unit Price.")]
         [Range(0.00, double.MaxValue, ErrorMessage = "Unit Price must be a positive number.")]
+        [TwoDecimalPlaces(ErrorMessage = "Unit Price cannot have more than 2 decimal places.")]
         public decimal UnitPrice { get; set; }
 
         [Display(Name = "HST")]
         [Required(ErrorMessage = "Please enter the HST.")]
         [Range(0.00, double.MaxValue, ErrorMessage = "HST must be a positive number.")]
+        [TwoDecimalPlaces(ErrorMessage = "HST cannot have more than 2 decimal places.")]
         public decimal HST { get; set; }
 
         [Display(Name = "Price per KG")]
         [Required(ErrorMessage = "Please enter the Price per KG.")]
         [Range(0.00, double.MaxValue, ErrorMessage = "Price per KG must be a positiv number.")]
+        [FourDecimalPlaces(ErrorMessage = "Price per KG cannot have more than 4 decimal places.")]
         public decimal PricePerKg { get; set; }
 
         [Display(Name = "Price per Pound")]
-        [Required(ErrorMessage = "Please enter the Unit Price per Round.")]
+        [Required(ErrorMessage = "Please enter the Price per Round.")]
         [Range(0.00, double.MaxValue, ErrorMessage = "Price per Round must be a positive number.")]
+        [FourDecimalPlaces(ErrorMessage = "Price per Round cannot have more than 4 decimal places.")]
         public decimal PricePerLbs { get; set; }
 
         [Display(Name = "Enabled?")]

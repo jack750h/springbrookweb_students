@@ -28,6 +28,7 @@
             <table class="table table-striped text-center">
                 <thead class="bg-black text-white">
                     <tr>
+                        <th></th>
                         <th>
                             @Html.DisplayNameFor(model => model.UserID)
                         </th>
@@ -40,7 +41,6 @@
                         <th>
                             @Html.DisplayNameFor(model => model.AccessName)
                         </th>
-                        <th></th>
                     </tr>
                 </thead>
 
@@ -53,6 +53,14 @@
                             {
                                 <tr>
                                     <td>
+                                        <a href="@Url.Action("EditAccount", new { userId = item.UserID })"
+                                           class="btn btn-sm btn-warning"
+                                           title="Edit"
+                                           data-toggle="tooltip">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </td>
+                                    <td>
                                         @Html.DisplayFor(modelItem => item.UserID)
                                     </td>
                                     <td>
@@ -63,14 +71,6 @@
                                     </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.AccessName)
-                                    </td>
-                                    <td>
-                                        <a href="@Url.Action("EditAccount", new { userId = item.UserID })"
-                                           class="btn btn-sm btn-warning"
-                                           title="Edit"
-                                           data-toggle="tooltip">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
                                     </td>
                                 </tr>
                             }

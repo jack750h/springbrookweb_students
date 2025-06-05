@@ -260,8 +260,8 @@ namespace Repository
                 FrenchName = row["FrenchName"].ToString(),
                 Code = row["Code"].ToString(),
                 SoldIndividually = Convert.ToBoolean(row["SoldIndividually"]),
-                UnitPrice = Convert.ToDecimal(row["UnitPrice"]),
-                HST = Convert.ToDecimal(row["HST"]),
+                UnitPrice = Math.Round(Convert.ToDecimal(row["UnitPrice"]), 2, MidpointRounding.AwayFromZero),
+                HST = Math.Round(Convert.ToDecimal(row["HST"]), 2, MidpointRounding.AwayFromZero),
                 PricePerKg = Convert.ToDecimal(row["PricePerKg"]),
                 PricePerLbs = Convert.ToDecimal(row["PricePerLbs"]),
                 Enabled = Convert.ToBoolean(row["Enabled"]),
@@ -269,6 +269,7 @@ namespace Repository
                 SKU = row["SKU"].ToString(),
             };
         }
+
 
         #endregion
     }

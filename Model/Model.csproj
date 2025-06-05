@@ -50,6 +50,7 @@
     <Compile Include="ModelHelpers.cs" />
     <Compile Include="Entities\Product.cs" />
     <Compile Include="Entities\Production.cs" />
+    <Compile Include="CustomValidations.cs" />
     <Compile Include="ValidationError.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
