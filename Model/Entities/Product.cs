@@ -49,7 +49,7 @@ namespace Model
 
         [Display(Name = "Price per KG")]
         [Required(ErrorMessage = "Please enter the Price per KG.")]
-        [Range(0.00, double.MaxValue, ErrorMessage = "Price per KG must be a positiv number.")]
+        [Range(0.00, double.MaxValue, ErrorMessage = "Price per KG must be a positive number.")]
         [FourDecimalPlaces(ErrorMessage = "Price per KG cannot have more than 4 decimal places.")]
         public decimal PricePerKg { get; set; }
 
