@@ -1,5 +1,6 @@
 ﻿using DAL;
 using Model;
+using Model.Entities;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -43,7 +44,12 @@ namespace Repository
 
             DataTable dt = db.GetData("spGetCustomer", parms);
 
-            return PopulateCustomerObj(dt.Rows[0]);
+            if (dt.Rows.Count > 0)
+            {
+                return PopulateCustomerObj(dt.Rows[0]);
+            }
+
+            return null;
         }
 
         public Customer EditCustomer(Customer info)
@@ -97,6 +103,29 @@ namespace Repository
             return info;
         }
 
+        public List<Order> GetOrdersByCustomer(int customerID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@CustomerID", SqlDbType.Int, 0, customerID, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetOrdersByCustomer", parms);
+
+            return dt.AsEnumerable().Select(row => PopulateOrder(row)).ToList();
+        }
+
+        private static Order PopulateOrder(DataRow row)
+        {
+            return new Order()
+            {
+                OrderNo = row["OrderNo"].ToString(),
+                CustomerID = Convert.ToInt32(row["CustomerID"]),
+                ProductCount = Convert.ToInt32(row["ProductCount"]),
+                LastUpdated = Convert.ToDateTime(row["LastUpdated"])
+            };
+        }
+
         private static Customer PopulateCustomerObj(DataRow row)
         {
             return new Customer
@@ -109,6 +138,7 @@ namespace Repository
                 CustNote = row["CustNote"].ToString()
             };
         }
+
         #endregion
 
         #region Product

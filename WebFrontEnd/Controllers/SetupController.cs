@@ -141,6 +141,26 @@ namespace WebFrontEnd.Controllers
                 return View(info);
             }
         }
+
+        public ActionResult ViewCustomer(int? customerID)
+        {
+            if (customerID == null)
+                return RedirectToAction("ManageCustomers");
+
+            var customer = service.GetCustomer(customerID.Value);
+
+            if (customer == null)
+                return RedirectToAction("ManageCustomers");
+
+            var vm = new CustomerWithOrdersVM
+            {
+                Customer = customer,
+                Orders = service.GetOrdersByCustomer(customerID.Value)
+            };
+
+            return View(vm);
+        }
+
         #endregion
 
         #region Product

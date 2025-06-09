@@ -198,6 +198,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\CustomerWithOrdersVM.cs" />
     <Compile Include="Models\ProductFilterViewModel.cs" />
     <Compile Include="Models\CustomerFilterViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -252,6 +253,7 @@
     <Content Include="Views\Shared\_ValidationScriptsPartial.cshtml" />
     <Content Include="Views\Shared\_StatusMessage.cshtml" />
     <Content Include="Views\Settings\EditTheme.cshtml" />
+    <Content Include="Views\Setup\ViewCustomer.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

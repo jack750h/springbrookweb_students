@@ -1,7 +1,9 @@
 ﻿using Model;
+using Model.Entities;
 using Repository;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Linq;
@@ -46,6 +48,12 @@ namespace Service
 
             return info;
         }
+
+        public List<Order> GetOrdersByCustomer(int customerID)
+        {
+            return repo.GetOrdersByCustomer(customerID);
+        }
+
         #endregion
 
         #region Product

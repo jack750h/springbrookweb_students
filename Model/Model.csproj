@@ -47,6 +47,7 @@
     <Compile Include="Entities\Customer.cs" />
     <Compile Include="Entities\Inventory.cs" />
     <Compile Include="Entities\Login.cs" />
+    <Compile Include="Entities\Order.cs" />
     <Compile Include="ModelHelpers.cs" />
     <Compile Include="Entities\Product.cs" />
     <Compile Include="Entities\Production.cs" />
